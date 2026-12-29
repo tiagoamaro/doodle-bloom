@@ -64,23 +64,34 @@ export function mount(root){
   }
   tray.onclick=e=>{
     const b=e.target.closest('button')
-    if(b&&!backup)offer(b)
+    if(b&&!backup&&!e.detail)offer(b)
   }
   tray.onpointerdown=e=>{
     const b=e.target.closest('button')
-    if(!b||busy||backup||!e.isPrimary)return
-    drag={b,x:e.clientX,y:e.clientY}
+    if(!b||busy||backup||!e.isPrimary||e.button!==0)return
+    drag={b,id:e.pointerId,x:e.clientX,y:e.clientY}
     b.setPointerCapture(e.pointerId)
   }
   tray.onpointermove=e=>{
-    if(!drag)return
+    if(drag?.id!==e.pointerId)return
     drag.b.style.translate=(e.clientX-drag.x)+'px '+(e.clientY-drag.y)+'px'
   }
-  tray.onlostpointercapture=()=>{
+  // Touch drags can end without a click. Leave click for keyboard activation.
+  function clearDrag(){
     if(drag)drag.b.style.translate=''
     drag=null
   }
+  tray.onpointerup=e=>{
+    if(drag?.id!==e.pointerId)return
+    const {b}=drag
+    clearDrag()
+    offer(b)
+  }
+  tray.onlostpointercapture=tray.onpointercancel=e=>{
+    if(drag?.id===e.pointerId)clearDrag()
+  }
   function stop(){
+    clearDrag()
     clearTimeout(timer)
     if(!backup)return
     state=backup;backup=null
@@ -92,6 +103,7 @@ export function mount(root){
   function demo(){
     if(backup)return stop()
     if(busy&&!state.done)return
+    clearDrag()
     backup=state
     demoMode(true)
     clearRound(root)
