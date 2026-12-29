@@ -41,11 +41,13 @@ const raceGame = (() => {
     const [x, y] = poses[value - 1]
     return angle(-x - 10, -y + 13)
   }
+  const rollDuration = 1050
   function tumble(value) {
     const [x, y] = poses[value - 1]
     const from = poses[match.value - 1]
+    // Two forward turns and one sideways turn keep the result on the same beat.
     const targetX = 720 - x - 10,
-      targetY = 720 - y + 13
+      targetY = 360 - y + 13
     face.style.transform = rest(value)
     if (reduced.matches) return
     face.animate(
@@ -55,7 +57,7 @@ const raceGame = (() => {
         { transform: angle(targetX + 7, targetY + 5), offset: 0.92 },
         { transform: angle(targetX, targetY) },
       ],
-      { duration: 1050, easing: 'cubic-bezier(.24,.48,.45,1)' },
+      { duration: rollDuration, easing: 'cubic-bezier(.24,.48,.45,1)' },
     )
     face.parentElement.animate(
       [
@@ -65,7 +67,7 @@ const raceGame = (() => {
         { transform: 'translateY(-11%)', offset: 0.82 },
         { transform: 'translateY(0)' },
       ],
-      { duration: 1050 },
+      { duration: rollDuration },
     )
   }
   for (const lane of lanes) {
@@ -138,7 +140,7 @@ const raceGame = (() => {
     paint()
     pop(340)
     tumble(count)
-    await pause(reduced.matches ? 120 : 1050)
+    await pause(reduced.matches ? 120 : rollDuration)
     if (token !== epoch) return
     match.value = count
     pop(280)
