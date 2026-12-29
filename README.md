@@ -1,4 +1,4 @@
-# [![Doodle Bloom](docs/banner.png)](https://doodle-bloom-t7k.tiagopadrela.chatgpt.site)
+# [![Doodle Bloom](docs/banner.png)](https://tiagoamaro.github.io/doodle-bloom/)
 
 A small, wordless toy box for preschoolers. Pick a picture to play, tap the gray triangle for a demonstration, and use the house to return. Stars change difficulty.
 
@@ -22,7 +22,7 @@ The game registry lives in `src/toybox.js`. Add buttons in shelf order in `src/i
 
 Increment `x_release` in `src/manifest.json` for each release. Run `make ci`. The build recreates the ignored `dist/` directory from `src/`, adds the update script and generates the offline cache inventory and version. Only put public files in `src/`.
 
-Publish only `dist/` to the existing OpenAI Site, retaining the hosting configuration in its separate checkout. Pushing to GitHub runs tests and does not deploy.
+GitHub Actions runs the tests on pushes and pull requests. A successful push to `main` publishes only the tested `dist/` artifact to [GitHub Pages](https://tiagoamaro.github.io/doodle-bloom/). Keep links and assets relative to the project path.
 
 ## License
 
