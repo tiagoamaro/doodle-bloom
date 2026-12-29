@@ -1,3 +1,4 @@
+import { mount as brush } from './brush.js'
 import { mount as maze } from './maze.js'
 import { mount as platform } from './platform.js'
 import { mount as feed } from './feed.js'
@@ -7,7 +8,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const games = {
   grid: gridGame,
   race: raceGame,
-  brush: brushGame,
+  brush: brush(),
   apples: appleGame,
   memory: memoryGame,
   maze: maze(byId('maze')),

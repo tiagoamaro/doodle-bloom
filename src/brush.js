@@ -1,11 +1,45 @@
-const brushGame = (() => {
+const fruits = ['apple.webp', 'art/banana.webp', 'art/pear.svg', 'art/berry.svg', 'art/melon.svg']
+
+export function pickSnacks(previous = [], random = Math.random) {
+  const pair = []
+  for (let pet = 0; pet < 2; pet++) {
+    const choices = fruits.filter((fruit) => fruit !== previous[pet] && !pair.includes(fruit))
+    pair.push(choices[Math.floor(random() * choices.length)])
+  }
+  return pair
+}
+
+// A single swipe can clean several little incisors together.
+const groups = ['left canine', 'left incisors', 'right incisors', 'right canine']
+const targetsPerPet = groups.length * 2
+function toothArt(canine, puppy) {
+  const fang = puppy
+    ? 'M5 4 Q24 -1 43 5 Q46 20 32 39 Q26 45 21 40 Q7 27 5 4Z'
+    : 'M7 4 Q24 0 40 5 Q40 25 30 46 Q27 51 23 46 Q9 29 7 4Z'
+  const incisors = [0, 1, 2]
+    .map(
+      (i) =>
+        '<path transform="translate(' +
+        i * 16 +
+        ' 0)" d="M0 4 Q8 1 16 4 L15 20 C14 29 3 29 1 20Z"/>',
+    )
+    .join('')
+  return (
+    '<svg viewBox="0 0 48 50" preserveAspectRatio="none" aria-hidden="true">' +
+    (canine ? '<path d="' + fang + '"/>' : incisors) +
+    '<g class="crumbs" stroke="none"><path fill="#df9030" d="M16 11Q18 6 24 9T32 13Q33 19 27 17T20 21Q13 20 16 11Z"/><circle fill="#ad632b" cx="12" cy="13" r="2.7"/><circle fill="#c57529" cx="34" cy="10" r="2"/></g></svg>'
+  )
+}
+
+export function mount() {
+  let snacks = []
   const stage = document.getElementById('brush'),
     tool = document.getElementById('scrubber')
   const pals = [...stage.querySelectorAll('.pal')],
     teeth = []
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   let phase = 'snack',
-    cleaned = 0,
+    cleaned = new Set(),
     session = 0,
     preview = null,
     drag = null,
@@ -25,15 +59,18 @@ const brushGame = (() => {
       `
    <svg class="brows" viewBox="0 0 150 30"><path d="M5 23Q22 24 36 7M114 7Q129 24 145 23"/></svg>
    <svg class="mood" viewBox="0 0 100 60"><path/></svg>
-   <img class="snack" src="apple.webp" alt="">
+   <img class="snack" alt="">
    <div class="teeth"></div>`,
     )
-    for (let i = 0; i < 4; i++) {
-      const tooth = document.createElement('button'),
-        id = teeth.length
-      tooth.setAttribute('aria-label', (p ? 'Puppy' : 'Kitten') + ' tooth ' + (i + 1))
-      tooth.innerHTML =
-        '<svg viewBox="0 0 60 60"><path fill="#eaa43c" d="M8 19Q6 5 21 8T33 16Q47 14 42 28T22 33Q10 42 8 19Z"/><circle fill="#ae6735" cx="38" cy="45" r="7"/><circle fill="#b1703c" cx="16" cy="22" r="5"/><circle fill="#ce8737" cx="48" cy="10" r="4"/></svg>'
+    for (let i = 0; i < targetsPerPet; i++) {
+      const tooth = document.createElement('button')
+      const id = teeth.length
+      const group = i % groups.length
+      const jaw = i < groups.length ? 'upper' : 'lower'
+      const canine = group === 0 || group === groups.length - 1
+      tooth.className = jaw + (canine ? ' canine' : ' incisors')
+      tooth.setAttribute('aria-label', [p ? 'Puppy' : 'Kitten', jaw, groups[group]].join(' '))
+      tooth.innerHTML = toothArt(canine, pal.classList.contains('pup'))
       tooth.onclick = (e) => {
         if (!e.detail && !preview && phase === 'clean') polish(id)
       }
@@ -54,14 +91,17 @@ const brushGame = (() => {
         )
     }
     teeth.forEach((t, i) => {
-      const done = !!(cleaned & (1 << i))
+      const done = cleaned.has(i)
       t.classList.toggle('shiny', done)
       t.setAttribute('aria-pressed', done)
       t.tabIndex = done || preview ? -1 : 0
     })
     pals.forEach((pal, i) => {
-      const mask = i ? 240 : 15
-      pal.classList.toggle('happy', (cleaned & mask) === mask)
+      const start = i * targetsPerPet
+      pal.classList.toggle(
+        'happy',
+        teeth.slice(start, start + targetsPerPet).every((_, j) => cleaned.has(start + j)),
+      )
     })
   }
   function position(x, y) {
@@ -75,10 +115,11 @@ const brushGame = (() => {
   }
   function hint() {
     if (phase !== 'clean' || !active) return
-    const n = teeth.findIndex((_, i) => !(cleaned & (1 << i)))
+    const n = teeth.findIndex((_, i) => !cleaned.has(i))
     if (n < 0) return
-    const [x, y] = center(n)
-    position(x, y + teeth[n].offsetHeight * 0.88)
+    const [x] = center(n)
+    const mouth = teeth[n].parentElement.getBoundingClientRect()
+    position(x, mouth.bottom + mouth.height * 0.18)
     animate(
       tool,
       [
@@ -120,12 +161,12 @@ const brushGame = (() => {
     }
   }
   function polish(i) {
-    if (phase !== 'clean' || cleaned & (1 << i)) return
+    if (phase !== 'clean' || cleaned.has(i)) return
     const [x, y] = center(i)
-    cleaned |= 1 << i
+    cleaned.add(i)
     draw()
     sparkle(x, y)
-    pop(400 + (i % 4) * 75)
+    pop(400 + (i % groups.length) * 75)
     if (!drag) {
       position(x, y)
       animate(
@@ -134,7 +175,7 @@ const brushGame = (() => {
         250,
       )
     }
-    const who = i < 4 ? 0 : 1
+    const who = Math.floor(i / targetsPerPet)
     if (pals[who].classList.contains('happy'))
       animate(
         pals[who],
@@ -145,7 +186,7 @@ const brushGame = (() => {
         ],
         470,
       )
-    if (cleaned === 255) {
+    if (cleaned.size === teeth.length) {
       phase = 'yay'
       drag = null
       draw()
@@ -160,12 +201,14 @@ const brushGame = (() => {
     session++
     drag = null
     phase = 'snack'
-    cleaned = 0
+    snacks = pickSnacks(snacks)
+    cleaned = new Set()
     stage.getAnimations({ subtree: true }).forEach((a) => a.cancel())
     confetti.replaceChildren()
     draw()
     pals.forEach((pal, p) => {
       const food = pal.querySelector('.snack')
+      food.src = snacks[p]
       animate(
         food,
         [
@@ -208,7 +251,7 @@ const brushGame = (() => {
       phase = 'clean'
       draw()
       hint()
-      if (preview) teeth.forEach((_, i) => later(550 + 470 * i, () => polish(i)))
+      if (preview) teeth.forEach((_, i) => later(550 + 245 * i, () => polish(i)))
     })
   }
   function restore() {
@@ -288,4 +331,4 @@ const brushGame = (() => {
     },
     demo,
   }
-})()
+}

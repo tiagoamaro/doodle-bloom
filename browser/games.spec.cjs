@@ -86,3 +86,42 @@ test('shelves show whole boards and leave room for the play buttons', async ({ p
     expect(gap).toBeGreaterThanOrEqual(0)
   }
 })
+
+test('both pets eat, keep their progress through a demo and finish brushing', async ({ page }) => {
+  await page.locator('#chooseBrush').tap()
+  const snacks = page.locator('.snack')
+  const pair = () => snacks.evaluateAll((images) => images.map((image) => image.src))
+  const first = await pair()
+  expect(new Set(first).size).toBe(2)
+  await page.locator('#reset').tap()
+  const second = await pair()
+  expect(second[0]).not.toEqual(first[0])
+  expect(second[1]).not.toEqual(first[1])
+  await page.waitForFunction(() =>
+    Array.from(document.querySelectorAll('.snack')).every((image) => image.naturalWidth > 0),
+  )
+  await expect(page.locator('#brush')).toHaveAttribute('data-phase', 'clean')
+  const teeth = page.locator('.teeth button')
+  await expect(teeth).toHaveCount(16)
+  await teeth.first().tap()
+  await expect(page.locator('.shiny')).toHaveCount(1)
+  await page.locator('#help').tap()
+  await page.keyboard.press('Escape')
+  await expect(teeth.first()).toHaveAttribute('aria-pressed', 'true')
+  for (const target of await page.locator('.kitten .teeth button').all()) {
+    await target.press('Enter')
+  }
+  await expect(page.locator('.kitten')).toHaveClass(/happy/)
+  await expect(page.locator('.pup')).not.toHaveClass(/happy/)
+  for (const jaw of ['upper', 'lower']) {
+    const row = page.locator('.pup .' + jaw)
+    const from = await row.first().boundingBox()
+    const to = await row.last().boundingBox()
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2)
+    await page.mouse.up()
+  }
+  await expect(page.locator('#brush')).toHaveAttribute('data-phase', 'yay')
+  await expect(page.locator('.shiny')).toHaveCount(16)
+})
