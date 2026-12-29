@@ -4,22 +4,26 @@ A small, wordless toy box for preschoolers. Pick a picture to play, tap the gray
 
 Play tic-tac-toe, race with dice, catch apples, brush teeth, match animal pairs, explore a maze, jump over obstacles or feed five animals. Two-player games share one screen.
 
-## Run locally
+## Develop
 
-Serve the static site with Python 3 from the project root.
+Use Node.js 24, Make and Python 3. Edit `src/`. Run `make dev` and open http://127.0.0.1:8000. Refresh to see changes. This server skips service worker registration.
 
-    python3 -m http.server 8000 --directory dist
+- `make test` runs the Node tests without installing packages. Use `make watch` while working on rules.
+- `make setup` installs the locked development tools and Chromium.
+- `make format` formats the code. `make check` checks syntax, formatting and unit tests.
+- `make browser` builds the site and runs Playwright against a temporary local server in portrait and landscape.
+- `make ci` runs the complete GitHub Actions test suite. Use `BROWSER_CHANNEL=chrome make ci` with installed Chrome after `npm ci`.
+- `make preview` serves a fresh offline-capable build at http://127.0.0.1:8001.
+- `make clean` removes generated output. `make help` lists all tasks.
 
-Open http://localhost:8000 in a browser. No build or dependency installation is needed. The installed app caches its assets after the first successful online load.
+The game registry lives in `src/toybox.js`. Add buttons in shelf order in `src/index.html`. The grid in `src/toybox.css` wraps them into rows.
 
-## Test
+## Release
 
-Use Node.js 24 and run the following from the project root.
+Increment `x_release` in `src/manifest.json` for each release. Run `make ci`. The build recreates the ignored `dist/` directory from `src/`, adds the update script and generates the offline cache inventory and version. Only put public files in `src/`.
 
-    node --test test/*.cjs
-
-The seeded tests exercise maze connectivity, obstacle retries and food matching. For browser testing, check touch, keyboard, the tutorial, reset, the return animation and an offline reload.
+Publish only `dist/` to the existing OpenAI Site, retaining the hosting configuration in its separate checkout. Pushing to GitHub runs tests and does not deploy.
 
 ## License
 
-The [MIT license](LICENSE) covers the code, artwork and generated sound effects to the extent the project holds rights. Artwork and twelve animal calls were AI-generated. The elephant call is an edited excerpt of a CC0 recording. Its original dedication remains in place. See [audio credits](dist/calls/credits.txt).
+The [MIT license](LICENSE) covers the code, artwork and generated sound effects to the extent the project holds rights. Artwork and twelve animal calls were AI-generated. The elephant call is an edited excerpt of a CC0 recording. Its original dedication remains in place. See [audio credits](src/calls/credits.txt).

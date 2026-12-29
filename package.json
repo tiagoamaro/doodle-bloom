@@ -1,0 +1,17 @@
+{
+  "name": "doodle-bloom",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "semi": false,
+    "printWidth": 100
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "prettier": "3.10.3"
+  },
+  "type": "module"
+}

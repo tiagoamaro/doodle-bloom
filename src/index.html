@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fff9e9" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Doodle Bloom" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Doodle Bloom · Toy Box</title>
+    <link rel="license" href="calls/credits.txt" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="192.png" />
+    <link rel="icon" href="192.png" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="orchard.css" />
+    <link rel="stylesheet" href="playroom.css" />
+    <link rel="stylesheet" href="memory.css" />
+    <link rel="stylesheet" href="play.css" />
+    <link rel="stylesheet" href="toybox.css" />
+  </head>
+  <body data-view="box">
+    <button id="home" class="round" aria-label="Toy box">
+      <svg viewBox="0 0 40 40">
+        <path d="M5 18L20 5 35 18V34H5Z" fill="#ffcc76" />
+        <path d="M16 34V23H24V34" fill="#fff" />
+      </svg>
+    </button>
+    <div id="box">
+      <div id="chest">
+        <img class="friend" src="cat.webp" alt="" />
+        <img class="friend" src="dog.webp" alt="" />
+        <div class="shelves">
+          <button id="chooseGrid" aria-label="Tic-Tac-Toe">
+            <span class="board-art grid-art"></span>
+          </button>
+          <button id="chooseApples" aria-label="Catch the Apples">
+            <span class="board-art apple-art"></span>
+          </button>
+          <button id="chooseBrush" aria-label="Brush the Teeth">
+            <span class="board-art brush-art"></span>
+          </button>
+          <button id="chooseRace" aria-label="Animal Race">
+            <span class="board-art race-art"></span>
+          </button>
+          <button id="chooseMaze" aria-label="Little Maze">
+            <span class="board-art maze-art"
+              ><img src="dog.webp" alt="" /><img src="art/bone.webp" alt=""
+            /></span>
+          </button>
+          <button id="choosePlatform" aria-label="Little Platformer">
+            <span class="board-art platform-art"
+              ><img src="cat.webp" alt="" /><img src="art/mushroom.webp" alt=""
+            /></span>
+          </button>
+          <button id="chooseFeed" aria-label="Feed the Animals">
+            <span class="board-art feed-art"
+              ><img src="art/bunny.webp" alt="" /><img src="art/carrot.webp" alt=""
+            /></span>
+          </button>
+          <button id="chooseMemory" aria-label="Animal Memory">
+            <span class="board-art memory-art"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="maze" class="play-scene">
+      <div class="paths" role="group" aria-label="Follow the paths"></div>
+      <div class="stars" role="group" aria-label="Difficulty"></div>
+    </div>
+    <div id="platform" class="play-scene">
+      <div class="pick-pet">
+        <button data-pet="cat" aria-label="Play as kitten"><img src="cat.webp" alt="" /></button>
+        <button data-pet="dog" aria-label="Play as puppy"><img src="dog.webp" alt="" /></button>
+      </div>
+      <button class="course" aria-label="Jump" hidden>
+        <span class="gauge"><span class="race-progress"></span></span>
+        <span class="world"></span><span class="runner"></span>
+        <span class="jump-arrow"
+          ><svg viewBox="0 0 40 40"><path d="M6 20 20 6 34 20 M20 6V34" /></svg
+        ></span>
+      </button>
+      <div class="stars" role="group" aria-label="Difficulty"></div>
+    </div>
+    <div id="feed" class="play-scene">
+      <div class="queue"></div>
+      <div class="diner">
+        <div class="guest"></div>
+        <div class="wish"></div>
+      </div>
+      <div class="tray"></div>
+    </div>
+    <div id="memory" role="group" aria-label="Animal Memory">
+      <div id="points" aria-live="polite"></div>
+      <div id="deck"></div>
+      <div id="difficulty" role="group" aria-label="Memory difficulty"></div>
+    </div>
+    <div id="brush" data-phase="snack">
+      <div class="pal kitten"><img src="kitty.webp" alt="Kitten" /></div>
+      <div class="pal pup"><img src="puppy.webp" alt="Puppy" /></div>
+      <div id="scrubber" aria-hidden="true">
+        <svg viewBox="0 0 270 92">
+          <g stroke-linejoin="round" stroke-linecap="round" stroke-width="5">
+            <path
+              d="M11 51L12 15Q16 8 23 14L27 22L33 11L43 20L50 9L58 20L68 10L76 21L84 12L85 53Z"
+              fill="#edffff"
+              stroke="#457898"
+            />
+            <path d="M25 49V29M39 48L40 26M54 49L54 30M70 48V27" stroke="#85d6ea" />
+            <path
+              d="M13 47Q3 50 7 63Q9 72 22 71L89 70Q116 71 138 81Q173 94 244 85Q265 82 264 67Q264 49 242 48L154 51Q116 56 90 47Z"
+              fill="#49d5c5"
+              stroke="#20586a"
+            />
+            <path
+              d="M157 62L233 60Q250 65 239 74L167 73Q150 72 157 62Z"
+              fill="#ff98a3"
+              stroke="#a55069"
+            />
+            <path d="M19 56H78" stroke="#adfff3" />
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div id="apples" role="group" aria-label="Catch the Apples">
+      <div id="leaves"></div>
+      <div id="harvest" role="status"></div>
+      <div
+        id="orchard"
+        tabindex="0"
+        aria-label="Move the basket by tapping, dragging or using the arrow keys"
+      >
+        <img id="fruit" alt="Apple" src="apple.webp" draggable="false" />
+        <div id="carrier">
+          <img id="basket" src="basket.webp" alt="Basket" draggable="false" /><img
+            id="guide"
+            alt=""
+            src="cat.webp"
+          />
+        </div>
+      </div>
+    </div>
+    <div id="race">
+      <div id="tracks">
+        <div class="lane"><img src="cat.webp" alt="Cat" /></div>
+        <div class="lane"><img src="dog.webp" alt="Puppy" /></div>
+      </div>
+      <button id="die" aria-label="Roll for cat">
+        <img alt="" src="cat.webp" /><span class="stage"><span id="face"></span></span>
+      </button>
+    </div>
+    <nav>
+      <button class="round" hidden id="downloadApp" aria-label="Install game">
+        <svg viewBox="0 0 40 40"><path d="M20 4V24M11 16L20 25L29 16M6 26V34H34V26" /></svg></button
+      ><button class="round" id="sound" aria-label="Sound" aria-pressed="true">
+        <svg viewBox="0 0 40 40">
+          <path d="M5 15L12 15 21 7 21 33 12 25 5 25Z" fill="#97cdf7" />
+          <path id="waves" d="M27 14Q32 20 27 26 M32 9Q41 20 32 31" />
+        </svg></button
+      ><button class="round" id="help" aria-label="Show how to play">
+        <svg viewBox="0 0 40 40">
+          <path
+            class="watch"
+            fill="currentColor"
+            d="M13 8Q12 7 12 10V30Q12 33 15 31L32 21Q34 20 32 19Z"
+          />
+          <path class="close" d="M10 10L30 30M30 10L10 30" />
+        </svg>
+      </button>
+    </nav>
+    <main>
+      <aside class="active">
+        <img src="cat.webp" alt="Cat" /><canvas
+          width="240"
+          height="240"
+          aria-label="Cross"
+        ></canvas>
+      </aside>
+      <section>
+        <canvas id="paper" width="1100" height="1100"></canvas>
+        <div id="cells"></div>
+      </section>
+      <aside>
+        <img src="dog.webp" alt="Puppy" /><canvas
+          width="240"
+          height="240"
+          aria-label="Circle"
+        ></canvas>
+      </aside>
+    </main>
+    <svg id="paw" viewBox="0 0 64 64" aria-hidden="true">
+      <ellipse cx="10" cy="27" rx="7" ry="10" transform="rotate(-25 10 27)" />
+      <ellipse cx="24" cy="15" rx="7" ry="11" />
+      <ellipse cx="41" cy="15" rx="7" ry="11" />
+      <ellipse cx="54" cy="27" rx="7" ry="10" transform="rotate(25 54 27)" />
+      <path d="M12 49Q12 41 24 31Q32 24 40 31Q57 45 51 54C46 63 38 56 32 56S10 65 12 49Z" />
+    </svg>
+    <button class="round" id="reset" aria-label="New game">
+      <svg viewBox="0 0 40 40"><path d="M8 16A13 13 0 1 1 9 28M7 6 7 17 17 16" /></svg>
+    </button>
+    <div id="confetti"></div>
+    <script src="app.js"></script>
+    <!-- offline -->
+    <script src="effects.js"></script>
+    <script src="stars.js"></script>
+    <script src="tic-tac-toe.js"></script>
+    <script src="race.js"></script>
+    <script src="orchard.js"></script>
+    <script src="brush.js"></script>
+    <script src="matching.js"></script>
+    <script type="module" src="toybox.js"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 290" preserveAspectRatio="none">
+  <defs>
+    <pattern id="grain" width="183" height="19" patternUnits="userSpaceOnUse">
+      <path d="M0 4 Q64 8 124 3 T200 6 M17 14 Q50 10 131 14" fill="none" stroke="#b36431" stroke-width="2" opacity=".27" stroke-linecap="round"/>
+    </pattern>
+  </defs>
+  <g stroke="#925636" stroke-width="5" stroke-linejoin="round">
+    <path fill="#ffe79b" d="M4 247 28 218 Q480 215 972 218 L996 247Z"/>
+    <path fill="#fbc16a" d="M4 247 Q4 240 14 240 Q461 244 986 240 Q996 240 996 249 L995 275 Q995 285 984 285 Q440 289 15 285 Q4 285 4 275Z"/>
+  </g>
+  <path fill="url(#grain)" d="M8 245H992V280H8Z"/>
+  <path d="M12 248 Q450 253 988 248" fill="none" stroke="#ffdf92" stroke-width="6" stroke-linecap="round"/>
+  <path d="M12 278 Q520 282 988 278" stroke="#dc8d4a" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <g fill="#ae6d38"><circle cx="25" cy="263" r="6"/><circle cx="975" cy="263" r="6"/></g>
+</svg>

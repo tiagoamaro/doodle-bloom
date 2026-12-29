@@ -1,0 +1,165 @@
+#apples #harvest span {
+  position: relative;
+  display: flex;
+}
+#apples #harvest .catcher {
+  position: absolute;
+  width: 76%;
+  height: auto;
+  opacity: 1;
+  filter: none;
+  bottom: -31%;
+  right: -15%;
+  background: #fffaf0;
+  border: 1.5px solid #704e38;
+  border-radius: 50%;
+}
+#apples #carrier {
+  top: 70%;
+  width: min(29%, 23dvh);
+}
+#apples #basket {
+  width: var(--basket-width, 100%);
+  margin-inline: auto;
+}
+#apples #guide {
+  display: block;
+  width: 59%;
+  position: absolute;
+  bottom: 0;
+  left: calc(45% + var(--basket-width, 100%) / 2);
+  z-index: 1;
+  transform-origin: 50% 90%;
+  filter: drop-shadow(0 3px 1px #76430820);
+}
+#apples #carrier.left-pal #guide {
+  left: calc(-4% - var(--basket-width, 100%) / 2);
+}
+#apples #fruit {
+  z-index: 1;
+}
+#speeds {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: max(2dvh, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  display: flex;
+  gap: clamp(4px, 1vw, 12px);
+  align-items: flex-end;
+  background: #fff9e8;
+  border: 3px solid #664c41;
+  border-radius: 30px 26px 32px 25px;
+  padding: clamp(5px, 1dvh, 10px);
+  box-shadow: 0 4px #65442836;
+}
+#speeds button {
+  --tone: #99dfac;
+  position: relative;
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  width: clamp(46px, min(14vw, 10dvh), 94px);
+  height: clamp(42px, 7.5dvh, 76px);
+  background: var(--tone);
+  border: 2px solid #664c41;
+  border-radius: 34% 29% 32% 26%;
+  box-shadow: 0 3px #664c41;
+  transition: transform 0.2s;
+}
+#speeds button:nth-child(2) {
+  --tone: #ffdd86;
+}
+#speeds button:nth-child(3) {
+  --tone: #ffb484;
+}
+#speeds button:nth-child(4) {
+  --tone: #fa9ba2;
+}
+#speeds button[aria-pressed='true'] {
+  transform: translateY(-12%) rotate(-3deg);
+  box-shadow:
+    0 4px #433b51,
+    0 0 0 3px #433b51;
+}
+#speeds button[aria-pressed='true']:before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  width: 40%;
+  height: 32%;
+  background: #433b51;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+#speeds span {
+  position: absolute;
+  inset: 5% 2.5%;
+  min-width: 0;
+  min-height: 0;
+  width: 95%;
+  height: 90%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+}
+#speeds svg {
+  width: 46%;
+  height: 62%;
+  fill: #fff9db;
+  stroke: #63422c;
+  stroke-width: 2.5;
+}
+#speeds button:first-child svg {
+  width: 64%;
+  height: 80%;
+}
+#speeds button:nth-child(n + 3) svg {
+  height: 50%;
+}
+#speeds button:nth-child(3) svg:first-child {
+  width: 100%;
+}
+#speeds button:active {
+  transform: scale(0.91);
+}
+@media (max-aspect-ratio: 1/1) {
+  #apples #carrier {
+    top: 72%;
+    width: min(31%, 20dvh);
+  }
+  #speeds {
+    left: 45%;
+    bottom: max(2.5dvh, env(safe-area-inset-bottom));
+  }
+  [data-view='apples'] #reset {
+    right: 1.5vw;
+    bottom: 4dvh;
+  }
+}
+@media (max-height: 500px) {
+  #apples #carrier {
+    top: 65%;
+    width: min(27%, 21dvh);
+  }
+  #speeds {
+    padding: 4px;
+    bottom: 1.5dvh;
+  }
+  #speeds button {
+    height: 36px;
+  }
+}
+@media (max-width: 355px) {
+  #speeds {
+    left: 42%;
+    gap: 4px;
+    padding: 5px;
+  }
+  #speeds button {
+    width: 43px;
+  }
+}
