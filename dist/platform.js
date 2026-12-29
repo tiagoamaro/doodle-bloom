@@ -85,7 +85,7 @@ export function mount(root){
     paint()
     if(state.done){
       cheer(root)
-      if(backup)timeout=setTimeout(stop,1600)
+      if(backup)timeout=setTimeout(finishDemo,1600)
     }else frame=requestAnimationFrame(loop)
   }
   function run(){
@@ -131,8 +131,12 @@ export function mount(root){
       root.classList.toggle('complete',!!state?.done)
     }
   }
+  function finishDemo(){
+    stop()
+    run()
+  }
   function demo(){
-    if(backup){stop();run();return}
+    if(backup)return finishDemo()
     pause()
     backup={pet,state}
     clearRound(root)
