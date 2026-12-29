@@ -1,4 +1,4 @@
-# Doodle Bloom
+# [![Doodle Bloom](docs/banner.png)](https://doodle-bloom-t7k.tiagopadrela.chatgpt.site)
 
 A small, wordless toy box for preschoolers. Pick a picture to play, tap the gray triangle for a demonstration, and use the house to return. Stars change difficulty.
 
