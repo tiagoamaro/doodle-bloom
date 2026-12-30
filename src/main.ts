@@ -10,6 +10,7 @@ import { mount as brush } from './games/brush/index.ts'
 import { mount as maze } from './games/maze/index.ts'
 import { mount as platform } from './games/platform/index.ts'
 import { mount as feed } from './games/feed/index.ts'
+import { mount as cake } from './games/cake/index.ts'
 const body = document.body
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const games = {
@@ -20,6 +21,7 @@ const games = {
   memory: memory(),
   maze: maze(find('#maze')),
   platform: platform(find('#platform')),
+  cake: cake(find('#cake')),
   feed: feed(find('#feed')),
 }
 type GameId = keyof typeof games

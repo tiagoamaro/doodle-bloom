@@ -1,16 +1,17 @@
 body:not([data-view='maze']) #maze,
 body:not([data-view='platform']) #platform,
+body:not([data-view='cake']) #cake,
 body:not([data-view='feed']) #feed {
   display: none;
 }
-:is([data-view='maze'], [data-view='platform'], [data-view='feed']) #home {
+:is([data-view='maze'], [data-view='platform'], [data-view='feed'], [data-view='cake']) #home {
   left: 3vw;
 }
-:is([data-view='maze'], [data-view='platform'], [data-view='feed']) nav {
+:is([data-view='maze'], [data-view='platform'], [data-view='feed'], [data-view='cake']) nav {
   right: 3vw;
   transform: none;
 }
-:is([data-view='maze'], [data-view='platform'], [data-view='feed']) #reset {
+:is([data-view='maze'], [data-view='platform'], [data-view='feed'], [data-view='cake']) #reset {
   top: auto;
   bottom: 3dvh;
   right: 3vw;
