@@ -8,17 +8,17 @@
     <meta name="apple-mobile-web-app-title" content="Doodle Bloom" />
     <meta name="mobile-web-app-capable" content="yes" />
     <title>Doodle Bloom · Toy Box</title>
-    <link rel="license" href="calls/credits.txt" />
-    <link rel="manifest" href="manifest.json" />
-    <link rel="apple-touch-icon" href="192.png" />
-    <link rel="icon" href="192.png" />
+    <link rel="license" href="/calls/credits.txt" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/192.png" />
+    <link rel="icon" href="/192.png" />
     <link rel="stylesheet" href="base.css" />
-    <link rel="stylesheet" href="orchard.css" />
+    <link rel="stylesheet" href="games/orchard/style.css" />
     <link rel="stylesheet" href="playroom.css" />
-    <link rel="stylesheet" href="memory.css" />
+    <link rel="stylesheet" href="games/memory/style.css" />
     <link rel="stylesheet" href="play.css" />
     <link rel="stylesheet" href="toybox.css" />
-    <link rel="stylesheet" href="brush.css" />
+    <link rel="stylesheet" href="games/brush/style.css" />
   </head>
   <body data-view="box">
     <button id="home" class="round" aria-label="Toy box">
@@ -29,8 +29,8 @@
     </button>
     <div id="box">
       <div id="chest">
-        <img class="friend" src="cat.webp" alt="" />
-        <img class="friend" src="dog.webp" alt="" />
+        <img class="friend" src="/cat.webp" alt="" />
+        <img class="friend" src="/dog.webp" alt="" />
         <div class="shelves">
           <button id="chooseGrid" aria-label="Tic-Tac-Toe">
             <span class="board-art grid-art"></span>
@@ -46,17 +46,17 @@
           </button>
           <button id="chooseMaze" aria-label="Little Maze">
             <span class="board-art maze-art"
-              ><img src="dog.webp" alt="" /><img src="art/bone.webp" alt=""
+              ><img src="/dog.webp" alt="" /><img src="/art/bone.webp" alt=""
             /></span>
           </button>
           <button id="choosePlatform" aria-label="Little Platformer">
             <span class="board-art platform-art"
-              ><img src="cat.webp" alt="" /><img src="art/mushroom.webp" alt=""
+              ><img src="/cat.webp" alt="" /><img src="/art/mushroom.webp" alt=""
             /></span>
           </button>
           <button id="chooseFeed" aria-label="Feed the Animals">
             <span class="board-art feed-art"
-              ><img src="art/bunny.webp" alt="" /><img src="art/carrot.webp" alt=""
+              ><img src="/art/bunny.webp" alt="" /><img src="/art/carrot.webp" alt=""
             /></span>
           </button>
           <button id="chooseMemory" aria-label="Animal Memory">
@@ -71,8 +71,8 @@
     </div>
     <div id="platform" class="play-scene">
       <div class="pick-pet">
-        <button data-pet="cat" aria-label="Play as kitten"><img src="cat.webp" alt="" /></button>
-        <button data-pet="dog" aria-label="Play as puppy"><img src="dog.webp" alt="" /></button>
+        <button data-pet="cat" aria-label="Play as kitten"><img src="/cat.webp" alt="" /></button>
+        <button data-pet="dog" aria-label="Play as puppy"><img src="/dog.webp" alt="" /></button>
       </div>
       <div class="track" hidden>
         <button class="course" aria-label="Jump">
@@ -107,8 +107,8 @@
       <div id="difficulty" role="group" aria-label="Memory difficulty"></div>
     </div>
     <div id="brush" data-phase="snack">
-      <div class="pal kitten"><img src="kitty.webp" alt="Kitten" /></div>
-      <div class="pal pup"><img src="puppy.webp" alt="Puppy" /></div>
+      <div class="pal kitten"><img src="/kitty.webp" alt="Kitten" /></div>
+      <div class="pal pup"><img src="/puppy.webp" alt="Puppy" /></div>
       <div id="scrubber" aria-hidden="true">
         <svg viewBox="0 0 270 92">
           <g stroke-linejoin="round" stroke-linecap="round" stroke-width="5">
@@ -141,23 +141,23 @@
         tabindex="0"
         aria-label="Move the basket by tapping, dragging or using the arrow keys"
       >
-        <img id="fruit" alt="Apple" src="apple.webp" draggable="false" />
+        <img id="fruit" alt="Apple" src="/apple.webp" draggable="false" />
         <div id="carrier">
-          <img id="basket" src="basket.webp" alt="Basket" draggable="false" /><img
+          <img id="basket" src="/basket.webp" alt="Basket" draggable="false" /><img
             id="guide"
             alt=""
-            src="cat.webp"
+            src="/cat.webp"
           />
         </div>
       </div>
     </div>
     <div id="race">
       <div id="tracks">
-        <div class="lane"><img src="cat.webp" alt="Cat" /></div>
-        <div class="lane"><img src="dog.webp" alt="Puppy" /></div>
+        <div class="lane"><img src="/cat.webp" alt="Cat" /></div>
+        <div class="lane"><img src="/dog.webp" alt="Puppy" /></div>
       </div>
       <button id="die" aria-label="Roll for cat">
-        <img alt="" src="cat.webp" /><span class="stage"><span id="face"></span></span>
+        <img alt="" src="/cat.webp" /><span class="stage"><span id="face"></span></span>
       </button>
     </div>
     <nav>
@@ -181,7 +181,7 @@
     </nav>
     <main>
       <aside class="active">
-        <img src="cat.webp" alt="Cat" /><canvas
+        <img src="/cat.webp" alt="Cat" /><canvas
           width="240"
           height="240"
           aria-label="Cross"
@@ -192,7 +192,7 @@
         <div id="cells"></div>
       </section>
       <aside>
-        <img src="dog.webp" alt="Puppy" /><canvas
+        <img src="/dog.webp" alt="Puppy" /><canvas
           width="240"
           height="240"
           aria-label="Circle"
@@ -210,14 +210,6 @@
       <svg viewBox="0 0 40 40"><path d="M8 16A13 13 0 1 1 9 28M7 6 7 17 17 16" /></svg>
     </button>
     <div id="confetti"></div>
-    <script src="app.js"></script>
-    <!-- offline -->
-    <script src="effects.js"></script>
-    <script src="stars.js"></script>
-    <script src="tic-tac-toe.js"></script>
-    <script src="race.js"></script>
-    <script src="orchard.js"></script>
-    <script src="matching.js"></script>
-    <script type="module" src="toybox.js"></script>
+    <script type="module" src="./main.ts"></script>
   </body>
 </html>

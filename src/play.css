@@ -160,7 +160,7 @@ body:has(.play-scene:not([hidden]).complete):is(
   aspect-ratio: 2;
   touch-action: none;
   border-radius: 6% / 10%;
-  background: #fff9eb url(meadow.webp) center/100% 100% no-repeat;
+  background: #fff9eb url(/meadow.webp) center/100% 100% no-repeat;
 }
 .world,
 .course:before {

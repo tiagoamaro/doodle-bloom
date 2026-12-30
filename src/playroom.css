@@ -63,7 +63,7 @@ body:not([data-view='box']) #downloadApp {
   content: '';
   width: 83%;
   height: 83%;
-  background: var(--tint) url(meadow.webp) center/500% 500%;
+  background: var(--tint) url(/meadow.webp) center/500% 500%;
   background-blend-mode: multiply;
   opacity: 0.48;
   border: 3px dashed var(--ink);
@@ -280,7 +280,7 @@ body:not([data-view='apples']) #apples {
   position: absolute;
   inset: 0 0 auto;
   height: 20dvh;
-  background: url(leaves.webp) center top/auto 100% repeat-x;
+  background: url(/leaves.webp) center top/auto 100% repeat-x;
   pointer-events: none;
   z-index: 1;
 }

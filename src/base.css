@@ -5,7 +5,7 @@
 }
 body {
   margin: 0;
-  background: #fff9e9 url(meadow.webp) center/100% 100% no-repeat;
+  background: #fff9e9 url(/meadow.webp) center/100% 100% no-repeat;
   height: 100dvh;
   overflow: hidden;
   display: grid;
@@ -269,7 +269,7 @@ i {
     content: '';
     position: absolute;
     inset: 0;
-    background: url(meadow.webp) center top/100% max(65vw, 40%) no-repeat;
+    background: url(/meadow.webp) center top/100% max(65vw, 40%) no-repeat;
     mask-image: linear-gradient(black 13%, transparent 23%);
     z-index: -1;
   }

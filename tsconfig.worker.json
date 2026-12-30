@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "moduleDetection": "force", "types": [], "lib": ["ES2023", "WebWorker"] },
+  "include": ["src/sw.ts"],
+  "exclude": []
+}
