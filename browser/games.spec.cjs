@@ -55,16 +55,52 @@ test('drag a meal, then finish with the keyboard', async ({ page, context }) => 
   await expect(page.locator('#feed')).toHaveClass(/complete/)
 })
 
-test('the runner resumes when the tutorial ends', async ({ page }) => {
+test('movement waits for input and the demo returns to the saved position', async ({ page }) => {
   await page.locator('#choosePlatform').tap()
   await page.locator('[data-pet=dog]').tap()
   const progress = () => page.locator('.race-progress').evaluate((el) => parseFloat(el.style.width))
-  await expect.poll(progress).toBeGreaterThan(0)
+  await expect(page.locator('.hurdle.cloud').first()).toBeAttached()
+  await page.waitForTimeout(180)
+  expect(await progress()).toBe(0)
+  await page.keyboard.down('ArrowRight')
+  await expect.poll(progress).toBeGreaterThan(2)
+  await page.keyboard.up('ArrowRight')
+  const saved = await progress()
   await page.locator('#help').tap()
   await expect(page.locator('body')).toHaveClass(/demo/)
   await expect(page.locator('body')).not.toHaveClass(/demo/, { timeout: 20000 })
-  const restored = await progress()
-  await expect.poll(progress).toBeGreaterThan(restored)
+  expect(await progress()).toBe(saved)
+  await page.keyboard.down('ArrowLeft')
+  await expect.poll(progress).toBeLessThan(saved)
+  await page.keyboard.up('ArrowLeft')
+  const stopped = await progress()
+  await page.keyboard.press('ArrowUp')
+  await expect(page.locator('.course')).toHaveClass(/airborne/)
+  expect(await progress()).toBe(stopped)
+})
+
+test('two fingers can hold a direction and jump together', async ({ page, context }) => {
+  await page.locator('#choosePlatform').tap()
+  await page.locator('[data-pet=cat]').tap()
+  const session = await context.newCDPSession(page)
+  const touch = (type, touchPoints) =>
+    session.send('Input.dispatchTouchEvent', { type, touchPoints })
+  async function point(selector, id) {
+    const box = await page.locator(selector).boundingBox()
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2, id }
+  }
+  const right = await point('[data-direction="1"]', 1)
+  const jump = await point('.jump-arrow', 2)
+  await touch('touchStart', [right])
+  const course = page.locator('.course')
+  await expect(course).toHaveClass(/waiting/)
+  await touch('touchStart', [right, jump])
+  await expect(course).toHaveClass(/airborne/)
+  await expect(course).toHaveClass(/walking/)
+  await touch('touchEnd', [])
+  await expect(course).not.toHaveClass(/walking/)
+  await page.locator('#reset').tap()
+  await expect(page.locator('.pick-pet')).toBeVisible()
 })
 
 test('shelves show whole boards and leave room for the play buttons', async ({ page }) => {

@@ -144,14 +144,21 @@ body:has(.play-scene:not([hidden]).complete):is(
 .pick-pet button:focus-visible {
   scale: 1.05;
 }
+.track {
+  width: min(96vw, 116dvh, 1250px);
+  display: grid;
+  gap: 2dvh;
+  position: relative;
+  top: -1dvh;
+}
 .course {
   container-type: inline-size;
   display: block;
   position: relative;
   overflow: hidden;
-  width: min(97vw, 133dvh, 1250px);
+  width: 100%;
   aspect-ratio: 2;
-  top: -1dvh;
+  touch-action: none;
   border-radius: 6% / 10%;
   background: #fff9eb url(meadow.webp) center/100% 100% no-repeat;
 }
@@ -166,6 +173,8 @@ body:has(.play-scene:not([hidden]).complete):is(
   top: auto;
   height: 9cqw;
   background:
+    radial-gradient(ellipse at center, #b2734266 0 14%, transparent 16%) var(--scroll) 86% / 8cqw
+      4cqw repeat-x,
     repeating-linear-gradient(123deg, #ffffff1c 0 2px, transparent 3px 6px),
     linear-gradient(#9ada63 0 25%, #bf854d 26% 30%, #edba80 30%);
   border-top: 0.45cqw solid #5b8a44;
@@ -175,9 +184,9 @@ body:has(.play-scene:not([hidden]).complete):is(
   position: absolute;
   translate: -50% 0;
   bottom: 9cqw;
-  height: 13cqw;
-  left: 17%;
-  width: 13%;
+  height: 14cqw;
+  left: 30%;
+  width: 14%;
   display: block;
 }
 .hurdle {
@@ -192,7 +201,13 @@ body:has(.play-scene:not([hidden]).complete):is(
 .hurdle.flag {
   width: 15%;
 }
-.runner img {
+.hurdle.cloud {
+  width: 18%;
+}
+.runner.backward {
+  scale: -1 1;
+}
+.walking:not(.airborne) .runner img {
   animation: trot 0.28s infinite alternate;
   transform-origin: bottom;
 }
@@ -201,28 +216,47 @@ body:has(.play-scene:not([hidden]).complete):is(
     transform: translateY(-5%) rotate(4deg);
   }
 }
-:is(.airborne, .waiting, .complete) .runner img {
-  animation: none;
+.drive {
+  display: flex;
+  gap: clamp(12px, 2vw, 26px);
+  padding: 0 3%;
 }
-.jump-arrow {
-  position: absolute;
-  bottom: 1.3cqw;
-  left: 50%;
-  translate: -50%;
-  width: 7%;
+.drive button {
+  width: clamp(46px, min(18vw, 11dvh), 104px);
   aspect-ratio: 1;
-  border: 2px solid var(--ink);
-  background: #ffe880;
-  border-radius: 50%;
   display: grid;
   place-items: center;
+  border-radius: 48% 52% 47% 53%;
+  background: #a7dfff;
+  border: clamp(2px, 0.45vmin, 5px) solid var(--ink);
+  box-shadow:
+    0 0.6dvh #744c3a,
+    inset 0 0.6dvh #ffffff75;
+  touch-action: none;
+  -webkit-touch-callout: none;
 }
-.waiting .jump-arrow {
+.drive button svg {
+  fill: #fffdf2;
+  stroke: var(--ink);
+  stroke-width: 2.6;
+}
+.drive [data-direction='1'] {
+  background: #94e6be;
+}
+.drive .jump-arrow {
+  margin-left: auto;
+  background: #ffda6f;
+}
+.drive .pressed {
+  translate: 0 0.5dvh;
+  box-shadow: inset 0 0.5dvh #724a3b35;
+}
+.drive .hint {
   animation: invite 0.7s infinite;
   background: white;
 }
-.complete .jump-arrow {
-  display: none;
+.complete .drive {
+  visibility: hidden;
 }
 .gauge {
   position: absolute;
@@ -337,14 +371,7 @@ body:has(.play-scene:not([hidden]).complete):is(
   }
   .course {
     aspect-ratio: 1.35;
-  }
-  .runner {
-    height: 16cqw;
-    width: 16%;
-  }
-  .jump-arrow {
-    width: 11%;
-    bottom: 2cqw;
+    max-height: 57dvh;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -74,13 +74,23 @@
         <button data-pet="cat" aria-label="Play as kitten"><img src="cat.webp" alt="" /></button>
         <button data-pet="dog" aria-label="Play as puppy"><img src="dog.webp" alt="" /></button>
       </div>
-      <button class="course" aria-label="Jump" hidden>
-        <span class="gauge"><span class="race-progress"></span></span>
-        <span class="world"></span><span class="runner"></span>
-        <span class="jump-arrow"
-          ><svg viewBox="0 0 40 40"><path d="M6 20 20 6 34 20 M20 6V34" /></svg
-        ></span>
-      </button>
+      <div class="track" hidden>
+        <button class="course" aria-label="Jump">
+          <span class="gauge"><span class="race-progress"></span></span>
+          <span class="world"></span><span class="runner"></span>
+        </button>
+        <div class="drive" role="group" aria-label="Movement">
+          <button data-direction="-1" aria-label="Move left">
+            <svg viewBox="0 0 40 40"><path d="M21 5 5 20 21 35V26H35V14H21Z" /></svg>
+          </button>
+          <button data-direction="1" aria-label="Move right">
+            <svg viewBox="0 0 40 40"><path d="M19 5 35 20 19 35V26H5V14H19Z" /></svg>
+          </button>
+          <button class="jump-arrow" aria-label="Jump up">
+            <svg viewBox="0 0 40 40"><path d="M5 21 20 5 35 21H26V35H14V21Z" /></svg>
+          </button>
+        </div>
+      </div>
       <div class="stars" role="group" aria-label="Difficulty"></div>
     </div>
     <div id="feed" class="play-scene">

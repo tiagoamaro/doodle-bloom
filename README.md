@@ -4,6 +4,8 @@ A small, wordless toy box for preschoolers. Pick a picture to play, tap the gray
 
 Play tic-tac-toe, race with dice, catch apples, brush teeth, match animal pairs, explore a maze, jump over obstacles or feed five animals. Two-player games share one screen.
 
+In Little Platformer, hold left or right to pick up speed and release to stop. Tap the up button or the course to jump. On a keyboard, use the left and right arrows to move and Up or Space to jump. Jump over ground obstacles and walk underneath the purple clouds.
+
 ## Develop
 
 Use Node.js 24, Make and Python 3. Edit `src/`. Run `make dev` and open http://127.0.0.1:8000. Refresh to see changes. This server skips service worker registration.
