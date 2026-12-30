@@ -107,7 +107,7 @@ test('two fingers can hold a direction and jump together', async ({ page }) => {
 
 test('shelves show whole boards and leave room for the play buttons', async ({ page }) => {
   const boards = page.locator('#chest .board-art')
-  await expect(boards).toHaveCount(8)
+  await expect(boards).toHaveCount(9)
   for (const board of await boards.all()) {
     await expect(board).toBeInViewport({ ratio: 1 })
     await expect(board).toHaveCSS('clip-path', 'none')

@@ -179,8 +179,8 @@ body.switching #box {
 .board-art {
   display: block;
   position: absolute;
-  width: 71%;
-  left: 14.5%;
+  width: 67%;
+  left: 16.5%;
   top: 7%;
   aspect-ratio: 1.04;
   filter: drop-shadow(0 3px 1px #73391533);
@@ -241,6 +241,8 @@ body.switching #box {
   rotate: 3deg;
 }
 .cake-art svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
 }
