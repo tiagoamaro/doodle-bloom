@@ -24,9 +24,9 @@ test.beforeEach(async ({ page, context }) => {
   await expect(page.locator('#chooseGrid')).toBeVisible()
 })
 
-test('all eight games open offline, demonstrate, reset and return home', async ({ page }) => {
+test('all nine games open offline, demonstrate, reset and return home', async ({ page }) => {
   const menu = page.locator('#chest button')
-  await expect(menu).toHaveCount(8)
+  await expect(menu).toHaveCount(9)
   for (const button of await menu.all()) {
     const game = (await button.getAttribute('id'))!.slice('choose'.length).toLowerCase()
     await test.step(game, async () => {
@@ -165,4 +165,24 @@ test('both pets eat, keep their progress through a demo and finish brushing', as
   }
   await expect(page.locator('#brush')).toHaveAttribute('data-phase', 'yay')
   await expect(page.locator('.shiny')).toHaveCount(16)
+})
+
+test('bake four layers and change the topping offline', async ({ page }) => {
+  await page.locator('#chooseCake').tap()
+  const bakery = page.locator('#cake')
+  const tap = (name: string) => bakery.getByRole('button', { name, exact: true }).tap()
+  await tap('Waffle')
+  await tap('Grape')
+  await tap('Banana')
+  await page.locator('#help').tap()
+  await page.keyboard.press('Escape')
+  await tap('Chocolate')
+  await tap('Strawberry')
+  await expect(bakery).toHaveClass(/complete/)
+  await tap('Marshmallow')
+  await expect(
+    bakery.getByRole('img', { name: /Grape Waffle.*Strawberry Waffle.*Marshmallow/ }),
+  ).toBeVisible()
+  await tap('Undo')
+  await expect(bakery.getByRole('img', { name: /Marshmallow/ })).toHaveCount(0)
 })

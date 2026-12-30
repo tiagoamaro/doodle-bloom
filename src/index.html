@@ -59,6 +59,9 @@
               ><img src="/art/bunny.webp" alt="" /><img src="/art/carrot.webp" alt=""
             /></span>
           </button>
+          <button id="chooseCake" aria-label="Cake Bakery">
+            <span class="board-art cake-art"></span>
+          </button>
           <button id="chooseMemory" aria-label="Animal Memory">
             <span class="board-art memory-art"></span>
           </button>
@@ -92,6 +95,19 @@
         </div>
       </div>
       <div class="stars" role="group" aria-label="Difficulty"></div>
+    </div>
+    <div id="cake" class="play-scene">
+      <div class="bakery">
+        <div class="counter">
+          <div class="baker"><img src="/cat.webp" alt="Cat" /></div>
+          <div class="baker"><img src="/dog.webp" alt="Dog" /></div>
+          <div class="cake-stack" role="img" aria-live="polite"></div>
+        </div>
+        <div class="pantry">
+          <div class="pastries" role="group" aria-label="Next pastry"></div>
+          <div class="ingredients" role="group" aria-label="Ingredients"></div>
+        </div>
+      </div>
     </div>
     <div id="feed" class="play-scene">
       <div class="queue"></div>

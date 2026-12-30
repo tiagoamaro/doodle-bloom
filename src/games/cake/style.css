@@ -1,0 +1,145 @@
+#cake {
+  background:
+    linear-gradient(transparent 70%, #fff9ec55 70%),
+    url(/meadow.webp) center/cover;
+}
+.bakery {
+  display: grid;
+  grid-template-columns: 1.24fr 1fr;
+  align-items: center;
+  gap: 2%;
+  width: min(94vw, 198dvh, 1400px);
+}
+.counter {
+  position: relative;
+  aspect-ratio: 1.65;
+}
+.counter:before {
+  content: '';
+  position: absolute;
+  inset: 78% 0 0;
+  border: 3px solid #9a5844;
+  border-radius: 12% 12% 8% 8%;
+  background:
+    repeating-linear-gradient(90deg, #fa97994d 0 4%, transparent 4% 8%),
+    repeating-linear-gradient(#fff6ec 0 30%, #ffd7cc 30% 60%);
+}
+.baker {
+  position: absolute;
+  bottom: 14%;
+  width: 30%;
+  height: 62%;
+}
+.baker + .baker {
+  right: 0;
+}
+.baker img {
+  object-position: bottom;
+}
+.baker:after {
+  content: '';
+  position: absolute;
+  width: 54%;
+  height: 41%;
+  top: -2%;
+  left: 19%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 86'%3E%3Cpath fill='%23fffdf8' stroke='%236e463c' stroke-width='4' d='M20 55C-8 50 2 10 27 17C35-2 64-2 73 17C98 10 108 50 80 55V77Q50 85 20 77Z'/%3E%3Cpath stroke='%23bf9d86' stroke-width='4' fill='none' d='M20 63Q50 67 80 63M38 62L35 44M60 62L63 44'/%3E%3C/svg%3E")
+    center bottom/contain no-repeat;
+  rotate: -12deg;
+}
+.baker + .baker:after {
+  rotate: 14deg;
+  left: 30%;
+}
+.cake-stack {
+  position: absolute;
+  width: 49%;
+  bottom: 5%;
+  left: 25.5%;
+}
+.cake-stack > svg,
+.ingredients button > svg,
+.pastries button > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+:is(.cake-art, .cake-stack, .ingredients, .pastries) svg svg {
+  width: revert;
+  height: revert;
+}
+.cake-stack > svg,
+.cake-art > svg,
+.pastries button:not(:last-child) > svg {
+  stroke: #704231;
+  stroke-width: 3.5;
+}
+.pastries button:not(:last-child) > svg {
+  transform: scaleY(1.65);
+}
+.cake-stack svg > * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.pantry {
+  padding: 3%;
+  border: 3px solid #90523d;
+  border-radius: 8% 7% 9% 6%;
+  background: #ffe2ab;
+  box-shadow:
+    inset 0 0 0 4px #fff1d2,
+    0 5px #ce8958;
+}
+.ingredients,
+.pastries {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: min(1vw, 1.4dvh);
+}
+.pastries {
+  margin-bottom: 4%;
+}
+.pantry button {
+  border-radius: 50%;
+  background: #fffaf0;
+  border: 2px solid #b47f5a;
+  box-shadow: 0 3px #bd714766;
+  padding: 7%;
+  aspect-ratio: 1;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+}
+.pastries button {
+  aspect-ratio: 1.35;
+  border-radius: 28%;
+  padding: 3%;
+}
+.pastries button:last-child svg {
+  width: 59%;
+}
+.pantry button[aria-pressed='true'],
+.pantry .hint {
+  background: #acf3da;
+  border-color: #298676;
+  box-shadow: 0 0 0 3px #57bd9e;
+}
+.pantry button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.pantry button:active {
+  transform: scale(0.93);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pantry .hint {
+    animation: invite 0.8s infinite;
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  .bakery {
+    grid-template-columns: 1fr;
+    width: min(94vw, 55dvh, 620px);
+    gap: 2dvh;
+  }
+}
