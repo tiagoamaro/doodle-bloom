@@ -1,5 +1,5 @@
 // Coordinates use hundredths of the track width and seconds.
-export const course = [
+const course = [
   { speed: 18, count: 3, types: ['log'] },
   { speed: 22, count: 4, types: ['log', 'rock'] },
   { speed: 26, count: 5, types: ['step', 'mushroom', 'log'] },
@@ -10,7 +10,7 @@ const clearance = { rock: 7, log: 5, mushroom: 9, step: 8 }
 const contact = 7,
   cloudContact = 10,
   firstObstacle = 48
-export const finishSpace = 32
+const finishSpace = 32
 export type Direction = -1 | 0 | 1
 type Obstacle = { x: number; height: number } & (
   { type: keyof typeof clearance } | { type: 'cloud'; bottom: number }
@@ -47,6 +47,12 @@ export function create(level: number, random = Math.random) {
   }
 }
 export type PlatformState = ReturnType<typeof create>
+export function createDemo() {
+  const state = create(1)
+  state.items = state.items.slice(0, 2)
+  state.finish = state.items[1].x + finishSpace
+  return state
+}
 export function jump(s: PlatformState) {
   if (s.done || !s.grounded) return false
   s.grounded = false

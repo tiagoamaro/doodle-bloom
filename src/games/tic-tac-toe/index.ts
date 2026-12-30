@@ -1,6 +1,7 @@
+import { demoMode } from '../../shared/play-tools.ts'
 import type { Game } from '../../shared/game.ts'
 import { pop, celebrate, colors } from '../../shared/effects.ts'
-import { find, help, reset, confetti } from '../../shared/dom.ts'
+import { find, reset, confetti } from '../../shared/dom.ts'
 export function mount(): Game {
   const cells = find('#cells'),
     paper = find<HTMLCanvasElement>('#paper'),
@@ -168,8 +169,7 @@ export function mount(): Game {
     confetti.replaceChildren()
     if (saved) game = saved
     saved = null
-    document.body.classList.remove('demo')
-    help.setAttribute('aria-label', 'Show how to play')
+    demoMode(false)
     grid()
     finish()
   }
@@ -180,8 +180,7 @@ export function mount(): Game {
     grid()
     confetti.replaceChildren()
     pop(410)
-    document.body.classList.add('demo')
-    help.setAttribute('aria-label', 'Close tutorial')
+    demoMode(true)
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
     function hop(img: HTMLImageElement, times = 1) {
       if (!reduced)

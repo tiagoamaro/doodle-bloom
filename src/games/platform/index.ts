@@ -1,7 +1,7 @@
 import type { Game, Pet } from '../../shared/game.ts'
 import { pop } from '../../shared/effects.ts'
 import { find } from '../../shared/dom.ts'
-import { create, jump, tick, finishSpace, type PlatformState, type Direction } from './physics.ts'
+import { create, jump, tick, createDemo, type PlatformState, type Direction } from './physics.ts'
 import {
   clearRound,
   cheer,
@@ -23,9 +23,9 @@ export function mount(root: HTMLElement): Game {
   const directions = root.querySelectorAll<HTMLButtonElement>('[data-direction]')
   const jumpButton = find<HTMLButtonElement>('.jump-arrow', root)
   const held = new Map<string | number, Direction>()
-  let state: PlatformState = create(1),
-    pet: Pet | null = null,
-    backup: { pet: Pet | null; state: PlatformState } | null = null,
+  type Run = PlatformState & { pet: Pet }
+  let state: Run | null = null,
+    backup: { state: Run | null } | null = null,
     frame: number,
     lastTime: number,
     timeout: number
@@ -38,10 +38,10 @@ export function mount(root: HTMLElement): Game {
     return [...held.values()].at(-1) ?? 0
   }
   function render() {
-    picker.hidden = !!pet
-    track.hidden = !pet
-    if (!pet) return
-    runner.innerHTML = petImage(pet)
+    picker.hidden = !!state
+    track.hidden = !state
+    if (!state) return
+    runner.innerHTML = petImage(state.pet)
     runner.classList.remove('backward')
     world.replaceChildren()
     for (const item of [...state.items, { type: 'flag' as const, x: state.finish, height: 17 }]) {
@@ -58,6 +58,7 @@ export function mount(root: HTMLElement): Game {
     paint()
   }
   function paint() {
+    if (!state) return
     world.style.transform = 'translateX(' + -state.x + '%)'
     runner.style.bottom = 9 + state.y + 'cqw'
     field.classList.toggle('waiting', state.blocked)
@@ -73,11 +74,12 @@ export function mount(root: HTMLElement): Game {
     progress.style.width = Math.min(100, (state.x / state.finish) * 100) + '%'
   }
   function hop() {
-    if (!pet || !jump(state)) return
+    if (!state || !jump(state)) return
     pop(510)
     paint()
   }
   function loop(time: number) {
+    if (!state) return
     const dt = Math.max(0, Math.min(maxFrameSeconds, (time - lastTime) / 1000))
     lastTime = time
     if (backup && state.blocked) hop()
@@ -89,7 +91,7 @@ export function mount(root: HTMLElement): Game {
     } else frame = requestAnimationFrame(loop)
   }
   function run() {
-    if (!pet || state.done) return
+    if (!state || state.done) return
     lastTime = performance.now()
     frame = requestAnimationFrame(loop)
   }
@@ -99,8 +101,7 @@ export function mount(root: HTMLElement): Game {
     clearTimeout(timeout)
   }
   function choose(name: Pet) {
-    pet = name
-    state = create(level())
+    state = { ...create(level()), pet: name }
     render()
     run()
   }
@@ -112,7 +113,7 @@ export function mount(root: HTMLElement): Game {
       }),
   )
   function playing() {
-    return document.body.dataset.view === 'platform' && pet && !backup && !state.done
+    return document.body.dataset.view === 'platform' && state && !backup && !state.done
   }
   for (const button of directions) {
     const sign = button.dataset.direction === '1' ? 1 : -1
@@ -165,13 +166,13 @@ export function mount(root: HTMLElement): Game {
     backup = null
     demoMode(false)
     clearRound(root)
-    pet = null
+    state = null
     render()
   }
   function stop() {
     pause()
     if (backup) {
-      ;({ pet, state } = backup)
+      state = backup.state
       backup = null
       demoMode(false)
       clearRound(root)
@@ -186,13 +187,10 @@ export function mount(root: HTMLElement): Game {
   function demo() {
     if (backup) return finishDemo()
     pause()
-    backup = { pet, state }
+    backup = { state }
     clearRound(root)
     demoMode(true)
-    pet = pet || 'dog'
-    state = create(1)
-    state.items = state.items.slice(0, 2)
-    state.finish = state.items[1].x + finishSpace
+    state = { ...createDemo(), pet: state?.pet ?? 'dog' }
     render()
     run()
   }

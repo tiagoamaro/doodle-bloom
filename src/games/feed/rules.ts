@@ -1,3 +1,4 @@
+import { shuffled } from '../../shared/shuffle.ts'
 const menu = [
   { animal: 'Bunny', portrait: 'bunny', food: 'carrot', name: 'Carrot' },
   { animal: 'Monkey', portrait: 'monkey', food: 'banana', name: 'Banana' },
@@ -6,14 +7,6 @@ const menu = [
   { animal: 'Koala', portrait: 'koala', food: 'eucalyptus', name: 'Eucalyptus' },
 ] as const
 export type Food = (typeof menu)[number]['food']
-function shuffled<T>(list: readonly T[], random: () => number) {
-  const copy = list.slice()
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1))
-    ;[copy[i], copy[j]] = [copy[j], copy[i]]
-  }
-  return copy
-}
 export function create(random = Math.random) {
   const meals = shuffled(menu, random).map((item) => {
     const other = menu.filter((m) => m !== item).map((m) => m.food)

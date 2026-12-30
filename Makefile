@@ -19,11 +19,11 @@ build: ## Recreate dist with offline support
 preview: build ## Serve the production build
 	python3 -m http.server $(PREVIEW_PORT) --bind 127.0.0.1 --directory dist
 
-test: ## Run Node tests and verify offline inventory
-	node --test test/*.ts
+test: build ## Run Node tests and verify offline inventory
+	node --test test/*.test.ts
 
-watch: ## Rerun affected tests on changes
-	node --test --watch test/*.ts
+watch: ## Rerun affected rule tests on changes
+	node --test --watch $(filter-out test/offline.test.ts,$(wildcard test/*.test.ts))
 
 typecheck: ## Check games, service worker, build and tests
 	$(BIN)/tsc -p tsconfig.json

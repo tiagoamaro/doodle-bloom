@@ -1,6 +1,7 @@
+import { demoMode } from '../../shared/play-tools.ts'
 import type { Game } from '../../shared/game.ts'
 import { pop, celebrate } from '../../shared/effects.ts'
-import { find, help, confetti } from '../../shared/dom.ts'
+import { find, confetti } from '../../shared/dom.ts'
 export function mount(): Game {
   const field = find('#orchard'),
     fruit = find<HTMLImageElement>('#fruit'),
@@ -241,8 +242,7 @@ export function mount(): Game {
     if (!savedState) return
     state = savedState
     savedState = null
-    document.body.classList.remove('demo')
-    help.setAttribute('aria-label', 'Show how to play')
+    demoMode(false)
     confetti.replaceChildren()
     display()
     render()
@@ -253,8 +253,7 @@ export function mount(): Game {
     state = fresh()
     state.score = 3
     state.catches = [1, 0, 1]
-    document.body.classList.add('demo')
-    help.setAttribute('aria-label', 'Close tutorial')
+    demoMode(true)
     display()
     render()
   }

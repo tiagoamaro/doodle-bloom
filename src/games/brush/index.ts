@@ -1,6 +1,7 @@
+import { demoMode } from '../../shared/play-tools.ts'
 import type { Game } from '../../shared/game.ts'
 import { pop, celebrate } from '../../shared/effects.ts'
-import { find, help, confetti } from '../../shared/dom.ts'
+import { find, confetti } from '../../shared/dom.ts'
 import { pickSnacks } from './rules.ts'
 // A single swipe can clean several little incisors together.
 const groups = ['left canine', 'left incisors', 'right incisors', 'right canine']
@@ -252,8 +253,7 @@ export function mount(): Game {
     cleaned = preview.cleaned
     phase = preview.phase
     preview = null
-    document.body.classList.remove('demo')
-    help.setAttribute('aria-label', 'Show how to play')
+    demoMode(false)
     confetti.replaceChildren()
     stage.getAnimations({ subtree: true }).forEach((a) => a.cancel())
     draw()
@@ -262,8 +262,7 @@ export function mount(): Game {
   function demo() {
     if (preview) return restore()
     preview = { phase: phase === 'yay' ? 'yay' : 'clean', cleaned }
-    document.body.classList.add('demo')
-    help.setAttribute('aria-label', 'Close tutorial')
+    demoMode(true)
     begin()
   }
   function scrub(e: PointerEvent) {

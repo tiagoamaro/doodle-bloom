@@ -1,10 +1,11 @@
+import type { Pet } from './game.ts'
 import { starIcon } from './stars.ts'
 import { pop, celebrate } from './effects.ts'
 import { find, help, confetti } from './dom.ts'
 export function stickers(name: string) {
   return '<img draggable="false" alt="' + name + '" src="art/' + name + '.webp">'
 }
-export function petImage(name: string) {
+export function petImage(name: Pet) {
   return '<img draggable="false" alt="' + name + '" src="' + name + '.webp">'
 }
 export function cheer(root: HTMLElement) {

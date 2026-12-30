@@ -7,9 +7,7 @@ import {
   type Direction,
   type PlatformState,
 } from '../src/games/platform/physics.ts'
-function random(seed: number) {
-  return () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296
-}
+import { random } from './random.ts'
 function advance(s: PlatformState, frames: number, direction: Direction = 0) {
   for (let i = 0; i < frames; i++) tick(s, 1 / 60, direction)
 }

@@ -1,4 +1,17 @@
-import { test, expect, type Locator } from '@playwright/test'
+import { test, expect, type Locator, type Page } from '@playwright/test'
+
+async function center(locator: Locator) {
+  const box = await locator.boundingBox()
+  if (!box) throw new Error('Missing bounding box for ' + locator)
+  return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+}
+async function touchInput(page: Page) {
+  const session = await page.context().newCDPSession(page)
+  return (
+    type: 'touchStart' | 'touchMove' | 'touchEnd',
+    touchPoints: { x: number; y: number; id?: number }[],
+  ) => session.send('Input.dispatchTouchEvent', { type, touchPoints })
+}
 
 test.beforeEach(async ({ page, context }) => {
   page.on('pageerror', (error) => {
@@ -30,23 +43,14 @@ test('all eight games open offline, demonstrate, reset and return home', async (
   }
 })
 
-test('drag a meal, then finish with the keyboard', async ({ page, context }) => {
+test('drag a meal, then finish with the keyboard', async ({ page }) => {
   await page.locator('#chooseFeed').tap()
   async function choice() {
     const food = await page.locator('.wish img').getAttribute('alt')
     return page.locator('[data-food="' + food + '"]')
   }
-  async function center(locator: Locator) {
-    const box = await locator.boundingBox()
-    expect(box).not.toBeNull()
-    return { x: box!.x + box!.width / 2, y: box!.y + box!.height / 2 }
-  }
   // A real touch drag may suppress click, unlike a mouse click or keyboard event.
-  const session = await context.newCDPSession(page)
-  const touch = (
-    type: 'touchStart' | 'touchMove' | 'touchEnd',
-    touchPoints: { x: number; y: number; id?: number }[],
-  ) => session.send('Input.dispatchTouchEvent', { type, touchPoints })
+  const touch = await touchInput(page)
   await touch('touchStart', [await center(await choice())])
   await touch('touchMove', [await center(page.locator('.guest'))])
   await touch('touchEnd', [])
@@ -83,21 +87,12 @@ test('movement waits for input and the demo returns to the saved position', asyn
   expect(await progress()).toBe(stopped)
 })
 
-test('two fingers can hold a direction and jump together', async ({ page, context }) => {
+test('two fingers can hold a direction and jump together', async ({ page }) => {
   await page.locator('#choosePlatform').tap()
   await page.locator('[data-pet=cat]').tap()
-  const session = await context.newCDPSession(page)
-  const touch = (
-    type: 'touchStart' | 'touchMove' | 'touchEnd',
-    touchPoints: { x: number; y: number; id?: number }[],
-  ) => session.send('Input.dispatchTouchEvent', { type, touchPoints })
-  async function point(selector: string, id: number) {
-    const box = await page.locator(selector).boundingBox()
-    expect(box).not.toBeNull()
-    return { x: box!.x + box!.width / 2, y: box!.y + box!.height / 2, id }
-  }
-  const right = await point('[data-direction="1"]', 1)
-  const jump = await point('.jump-arrow', 2)
+  const touch = await touchInput(page)
+  const right = { ...(await center(page.locator('[data-direction="1"]'))), id: 1 }
+  const jump = { ...(await center(page.locator('.jump-arrow'))), id: 2 }
   await touch('touchStart', [right])
   const course = page.locator('.course')
   await expect(course).toHaveClass(/waiting/)
@@ -161,13 +156,11 @@ test('both pets eat, keep their progress through a demo and finish brushing', as
   await expect(page.locator('.pup')).not.toHaveClass(/happy/)
   for (const jaw of ['upper', 'lower']) {
     const row = page.locator('.pup .' + jaw)
-    const from = await row.first().boundingBox()
-    expect(from).not.toBeNull()
-    const to = await row.last().boundingBox()
-    expect(to).not.toBeNull()
-    await page.mouse.move(from!.x + from!.width / 2, from!.y + from!.height / 2)
+    const from = await center(row.first())
+    const to = await center(row.last())
+    await page.mouse.move(from.x, from.y)
     await page.mouse.down()
-    await page.mouse.move(to!.x + to!.width / 2, to!.y + to!.height / 2)
+    await page.mouse.move(to.x, to.y)
     await page.mouse.up()
   }
   await expect(page.locator('#brush')).toHaveAttribute('data-phase', 'yay')

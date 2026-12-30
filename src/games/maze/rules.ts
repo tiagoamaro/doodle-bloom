@@ -1,10 +1,11 @@
+import type { Pet } from '../../shared/game.ts'
 const sizes = [3, 4, 5, 6, 7]
-const reward = { cat: 'fish', dog: 'bone' }
+const reward = { cat: 'fish', dog: 'bone' } as const satisfies Record<Pet, string>
 
 // Randomized Prim tree. Each new tile has one parent, so no island or shortcut is possible.
 export function create(level: number, random = Math.random) {
   const n = sizes[level - 1]
-  const pet: keyof typeof reward = random() < 0.5 ? 'cat' : 'dog'
+  const pet: Pet = random() < 0.5 ? 'cat' : 'dog'
   const links = Array.from({ length: n * n }, (): number[] => [])
   const parent = new Map<number, number | null>([[0, null]])
   const frontier: [number, number][] = []

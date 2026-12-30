@@ -10,7 +10,7 @@ In Little Platformer, hold left or right to pick up speed and release to stop. T
 
 Use Node.js 24, Make and Python 3. Run `make setup` once, then edit `src/`. Run `make dev` and open http://127.0.0.1:8000. Vite refreshes edits during development. Only production builds register the service worker.
 
-- `make test` runs the TypeScript tests directly with Node and checks a temporary production build. Use `make watch` while working on rules.
+- `make test` runs the TypeScript tests directly with Node and checks the production build in `dist/`. Use `make watch` while working on rules.
 - `make setup` installs the locked development tools and Chromium.
 - `make typecheck` checks the game, worker, tests and build scripts with strict TypeScript.
 - `make format` formats the code. `make check` checks types, formatting and unit tests.

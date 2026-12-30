@@ -1,9 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { create, feed } from '../src/games/feed/rules.ts'
-function random(seed: number) {
-  return () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296
-}
+import { random } from './random.ts'
 test('five meals, one right choice per animal, no penalty on a miss', () => {
   for (let i = 0; i < 50; i++) {
     const s = create(random(i))

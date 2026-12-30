@@ -2,7 +2,6 @@ import { pop } from './shared/effects.ts'
 import { find, help, reset, confetti } from './shared/dom.ts'
 import './install.ts'
 import './updates.ts'
-import type { Game } from './shared/game.ts'
 import { mount as grid } from './games/tic-tac-toe/index.ts'
 import { mount as race } from './games/race/index.ts'
 import { mount as orchard } from './games/orchard/index.ts'
@@ -13,7 +12,7 @@ import { mount as platform } from './games/platform/index.ts'
 import { mount as feed } from './games/feed/index.ts'
 const body = document.body
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const registry = {
+const games = {
   grid: grid(),
   race: race(),
   brush: brush(),
@@ -23,9 +22,8 @@ const registry = {
   platform: platform(find('#platform')),
   feed: feed(find('#feed')),
 }
-type GameId = keyof typeof registry
+type GameId = keyof typeof games
 type View = GameId | 'box'
-const games: Record<GameId, Game> = registry
 let current: View = 'box'
 function game(view: View) {
   return view === 'box' ? undefined : games[view]
@@ -47,7 +45,7 @@ async function show(view: View) {
     gameView = entering ? view : old
   if (gameView === 'box') return
   current = view
-  const scene = gameView === 'grid' ? find('main', document) : find('#' + gameView)
+  const scene = find('#' + gameView)
   game(old)?.stop?.()
   help.disabled = false
   confetti.replaceChildren()
@@ -64,9 +62,10 @@ async function show(view: View) {
   body.inert = true
   body.classList.add('switching')
   const slot = slots.get(gameView)!
-  const toy = find('.board-art', slot).cloneNode(true) as HTMLElement
+  const art = find('.board-art', slot)
+  const toy = art.cloneNode(true) as HTMLElement
   toy.classList.add('lifted-toy')
-  const rect = find('.board-art', slot).getBoundingClientRect()
+  const rect = art.getBoundingClientRect()
   const { width: w, height: h, left } = rect
   Object.assign(toy.style, {
     left: left + 'px',

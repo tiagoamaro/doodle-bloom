@@ -1,11 +1,13 @@
+import { demoMode } from '../../shared/play-tools.ts'
 import type { Game } from '../../shared/game.ts'
 import { pop, celebrate } from '../../shared/effects.ts'
 import { find, help, reset, confetti } from '../../shared/dom.ts'
 export function mount(): Game {
   const lanes = [...document.querySelectorAll<HTMLElement>('.lane')]
+  const racers = lanes.map((lane) => find<HTMLImageElement>('img', lane))
   const die = find<HTMLButtonElement>('#die'),
     face = find('#face'),
-    body = document.body
+    portrait = find<HTMLImageElement>('img', die)
 
   const fresh = () => ({ places: [0, 0], value: 1, turn: 0, won: false })
   let match = fresh(),
@@ -82,20 +84,19 @@ export function mount(): Game {
   }
   function paint() {
     lanes.forEach((lane, p) => {
-      locate(find<HTMLImageElement>('img', lane), match.places[p])
+      locate(racers[p], match.places[p])
       Array.from(lane.children)
         .slice(1)
         .forEach((t, i) => t.classList.toggle('visited', i < match.places[p]))
       lane.classList.toggle('current', match.turn === p)
       lane.classList.toggle('won', match.won && match.turn === p)
-      find<HTMLImageElement>('img', lane).alt =
-        (p ? 'Puppy' : 'Cat') + ', ' + match.places[p] + ' of ' + finish
+      racers[p].alt = (p ? 'Puppy' : 'Cat') + ', ' + match.places[p] + ' of ' + finish
     })
     die.hidden = match.won
     die.disabled = busy || !!backup
     help.disabled = busy && !backup
     die.classList.toggle('dog', !!match.turn)
-    find<HTMLImageElement>('img', die).src = match.turn ? 'dog.webp' : 'cat.webp'
+    portrait.src = match.turn ? 'dog.webp' : 'cat.webp'
     die.setAttribute('aria-label', match.turn ? 'Roll for puppy' : 'Roll for cat')
     if (!busy) face.style.transform = rest(match.value)
     reset.style.removeProperty('right')
@@ -154,7 +155,7 @@ export function mount(): Game {
       paint()
       pop(370 + 95 * i)
       if (!reduced.matches)
-        lanes[p].firstElementChild!.animate(
+        racers[p].animate(
           [
             { transform: 'none' },
             { transform: 'translateY(-24%) rotate(8deg)' },
@@ -186,8 +187,7 @@ export function mount(): Game {
     match = backup ?? beforeRoll ?? match
     beforeRoll = null
     backup = null
-    body.classList.remove('demo')
-    help.setAttribute('aria-label', 'Show how to play')
+    demoMode(false)
     paint()
   }
   async function demonstrate() {
@@ -198,8 +198,7 @@ export function mount(): Game {
     match.places = [9, 10]
     paint()
     confetti.replaceChildren()
-    body.classList.add('demo')
-    help.setAttribute('aria-label', 'Close tutorial')
+    demoMode(true)
     const token = ++epoch
     for (const count of [4, 6, 5]) {
       await pause(850)

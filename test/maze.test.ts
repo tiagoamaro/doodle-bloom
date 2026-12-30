@@ -1,9 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { create } from '../src/games/maze/rules.ts'
-function random(seed: number) {
-  return () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296
-}
+import { random } from './random.ts'
 test('maze is a tree with a reachable reward and bidirectional steps', () => {
   for (let l = 1; l <= 5; l++)
     for (let seed = 0; seed < 100; seed++) {

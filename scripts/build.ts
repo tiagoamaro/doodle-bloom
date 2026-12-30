@@ -5,7 +5,8 @@ import { build as bundle } from 'vite'
 import config from '../vite.config.ts'
 
 const root = resolve(import.meta.dirname, '..')
-export async function build(output = join(root, 'dist')) {
+const output = join(root, 'dist')
+async function build() {
   await bundle({
     ...config,
     configFile: false,
@@ -30,4 +31,4 @@ export async function build(output = join(root, 'dist')) {
   ]
   writeFileSync(join(output, 'sw.js'), [...header, worker].join('\n'))
 }
-if (import.meta.main) await build()
+await build()

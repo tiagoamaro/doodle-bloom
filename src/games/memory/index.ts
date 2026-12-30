@@ -1,7 +1,9 @@
+import { shuffled } from '../../shared/shuffle.ts'
+import { demoMode } from '../../shared/play-tools.ts'
 import type { Game } from '../../shared/game.ts'
 import { starIcon } from '../../shared/stars.ts'
 import { pop, celebrate, enabled, ctx } from '../../shared/effects.ts'
-import { find, help, confetti } from '../../shared/dom.ts'
+import { find, confetti } from '../../shared/dom.ts'
 export function mount(): Game {
   const deck = find('#deck'),
     points = find('#points'),
@@ -125,22 +127,15 @@ export function mount(): Game {
     points.append(panel)
     return panel
   })
-  function shuffle(items: number[]) {
-    for (let i = items.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1))
-      ;[items[i], items[j]] = [items[j], items[i]]
-    }
-    return items
-  }
   function deal() {
     const count = pairCounts[level]
     // Reserve elephant, zebra and lion for the largest board.
-    const pool = shuffle(Array.from({ length: level === 4 ? calls.length : 10 }, (_, i) => i))
+    const pool = shuffled(Array.from({ length: level === 4 ? calls.length : 10 }, (_, i) => i))
     const animals = pool.slice(0, count)
     const last = previous.get(level)
     if (last && animals.every((id) => last.has(id))) animals[count - 1] = pool[count]
     previous.set(level, new Set(animals))
-    return shuffle([...animals, ...animals])
+    return shuffled([...animals, ...animals])
   }
   function fresh(demo = false) {
     const cards = demo ? [0, 1, 1, 0] : deal()
@@ -254,8 +249,7 @@ export function mount(): Game {
     clearTimeout(timer)
     state = backup
     backup = null
-    document.body.classList.remove('demo')
-    help.setAttribute('aria-label', 'Show how to play')
+    demoMode(false)
     confetti.replaceChildren()
     draw()
   }
@@ -265,8 +259,7 @@ export function mount(): Game {
     quiet()
     backup = state
     state = fresh(true)
-    document.body.classList.add('demo')
-    help.setAttribute('aria-label', 'Close tutorial')
+    demoMode(true)
     confetti.replaceChildren()
     draw()
     sequence = [0, 1, 1, 2, 0, 3]

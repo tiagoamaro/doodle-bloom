@@ -1,14 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync, mkdtempSync, rmSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { runInNewContext } from 'node:vm'
-import { build } from '../scripts/build.ts'
-import { tmpdir } from 'node:os'
-test('the offline cache covers the entire release', async (t) => {
-  const dist = mkdtempSync(join(tmpdir(), 'bloom-test-'))
-  t.after(() => rmSync(dist, { recursive: true, force: true }))
-  await build(dist)
+test('the offline cache covers the entire release', () => {
+  const dist = join(import.meta.dirname, '../dist')
   const html = readFileSync(join(dist, 'index.html'), 'utf8')
   assert.match(html, /src="\.\/assets\/[^"]+\.js"/)
   assert.doesNotMatch(html, /(?:src|href)="\/|\.ts"/)
