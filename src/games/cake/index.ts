@@ -15,7 +15,7 @@ import {
 import { ingredient, picture, sample } from './art.ts'
 import './style.css'
 
-const example: Flavor[] = ['Chocolate', 'Banana', 'Grape', 'Strawberry', 'Marshmallow']
+const example: Flavor[] = ['Chocolate', 'Banana', 'Grape', 'Strawberry', 'Mango']
 const demoStepMs = 1050
 export function mount(root: HTMLElement): Game {
   find('.cake-art').innerHTML = picture({

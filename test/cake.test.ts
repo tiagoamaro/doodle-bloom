@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { add, undo, type Cake } from '../src/games/cake/rules.ts'
+import { add, flavors, undo, type Cake } from '../src/games/cake/rules.ts'
 
 test('four layers keep their order and allow repeats, then extra choices change the topping', () => {
   const chocolate = { flavor: 'Chocolate', pastry: 'Sponge' } as const
@@ -9,8 +9,18 @@ test('four layers keep their order and allow repeats, then extra choices change 
   const cake = layers.reduce<Cake>((cake, layer) => add(cake, layer), { layers: [] })
   assert.deepEqual(cake.layers, layers)
   const berry = add(cake, { flavor: 'Strawberry', pastry: 'Sponge' })
-  const sweet = add(berry, { flavor: 'Marshmallow', pastry: 'Sponge' })
-  assert.deepEqual(sweet, { layers, topping: 'Marshmallow' })
-  assert.deepEqual(undo(sweet), cake)
+  const mango = add(berry, { flavor: 'Mango', pastry: 'Sponge' })
+  assert.deepEqual(mango, { layers, topping: 'Mango' })
+  assert.deepEqual(undo(mango), cake)
   assert.deepEqual(undo(cake).layers, layers.slice(0, 3))
+})
+
+test('the bakery offers the requested fruit selection', () => {
+  const choices = new Set<string>(flavors)
+  for (const fruit of ['Mango', 'Lime', 'Pineapple', 'Peach', 'Passion fruit', 'Plum', 'Pear']) {
+    assert(choices.has(fruit), fruit)
+  }
+  for (const retired of ['Marshmallow', 'Honey', 'Orange', 'Lemon']) {
+    assert(!choices.has(retired))
+  }
 })

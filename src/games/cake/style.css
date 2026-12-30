@@ -93,10 +93,13 @@
 .ingredients,
 .pastries {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
   gap: min(1vw, 1.4dvh);
 }
+.ingredients {
+  grid-template-columns: repeat(6, 1fr);
+}
 .pastries {
+  grid-template-columns: repeat(5, 1fr);
   margin-bottom: 4%;
 }
 .pantry button {

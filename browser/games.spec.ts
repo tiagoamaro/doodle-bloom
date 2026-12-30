@@ -173,16 +173,27 @@ test('bake four layers and change the topping offline', async ({ page }) => {
   const tap = (name: string) => bakery.getByRole('button', { name, exact: true }).tap()
   await tap('Waffle')
   await tap('Grape')
-  await tap('Banana')
+  await tap('Lime')
   await page.locator('#help').tap()
   await page.keyboard.press('Escape')
   await tap('Chocolate')
   await tap('Strawberry')
   await expect(bakery).toHaveClass(/complete/)
-  await tap('Marshmallow')
+  await tap('Mango')
   await expect(
-    bakery.getByRole('img', { name: /Grape Waffle.*Strawberry Waffle.*Marshmallow/ }),
+    bakery.getByRole('img', { name: /Grape Waffle.*Lime Waffle.*Strawberry Waffle.*Mango/ }),
   ).toBeVisible()
   await tap('Undo')
-  await expect(bakery.getByRole('img', { name: /Marshmallow/ })).toHaveCount(0)
+  await expect(bakery.getByRole('img', { name: /Mango/ })).toHaveCount(0)
+})
+
+test('stack fruit layers and top them with pear offline', async ({ page }) => {
+  await page.locator('#chooseCake').tap()
+  const bakery = page.locator('#cake')
+  for (const name of ['Pineapple', 'Peach', 'Passion fruit', 'Plum', 'Pear']) {
+    await bakery.getByRole('button', { name, exact: true }).tap()
+  }
+  await expect(
+    bakery.getByRole('img', { name: /Pineapple.*Peach.*Passion fruit.*Plum.*Pear topping/ }),
+  ).toBeVisible()
 })
