@@ -1,0 +1,129 @@
+body:not([data-view='piano']) #piano {
+  display: none;
+}
+[data-view='piano'] #reset {
+  top: auto;
+  bottom: 3dvh;
+  right: 3vw;
+  width: var(--btn);
+}
+#piano {
+  --tile: min(10vw, 14dvh, 92px);
+  width: min(96vw, 1180px);
+}
+.concert,
+.concert div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2vw;
+}
+.concert div {
+  gap: 1vw;
+}
+.concert button {
+  position: relative;
+  width: var(--tile);
+  height: var(--tile);
+  border: 3px solid #564665;
+  border-radius: 48% 53% 45% 52%;
+  background: #fffaf0;
+  box-shadow: 0 4px #56466544;
+}
+.concert button[aria-pressed='true'] {
+  background: #b2f3d4;
+  border-color: #288679;
+}
+.concert button img,
+.concert svg {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.songs button:after {
+  content: '';
+  position: absolute;
+  bottom: -6%;
+  right: -5%;
+  background: #534767;
+  width: 30%;
+  height: 30%;
+  clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+}
+.songs button[aria-pressed='true']:after {
+  clip-path: inset(6% round 18%);
+}
+.pianist {
+  width: calc(1.8 * var(--tile));
+  height: calc(1.6 * var(--tile));
+  object-fit: contain;
+  pointer-events: none;
+}
+.keyboard {
+  position: relative;
+  display: flex;
+  background: #64ceb8;
+  border: 4px solid #465475;
+  border-radius: 22px;
+  padding: clamp(7px, 1.4vw, 18px);
+  box-shadow:
+    inset 0 -6px #309e95,
+    0 7px #46547533;
+  touch-action: none;
+}
+.keyboard div {
+  display: flex;
+  position: relative;
+  flex: 7;
+  height: min(34dvh, 25vw, 275px);
+}
+.keyboard div + div {
+  flex: 8;
+  --count: 8;
+}
+.keyboard button {
+  position: relative;
+  flex: 1;
+  touch-action: none;
+  border: 2px solid #524561;
+  border-radius: 6px 6px 12px 13px;
+  box-shadow:
+    inset 0 -9px #58355336,
+    inset 0 6px #ffffff72;
+}
+.keyboard .sharp {
+  position: absolute;
+  left: calc(100% * var(--edge) / var(--count, 7));
+  transform: translateX(-50%);
+  top: 0;
+  width: calc(66% / var(--count, 7));
+  height: 59%;
+  background: #514b6c;
+  z-index: 1;
+  box-shadow:
+    inset 0 -7px #372e50,
+    0 4px #31263942;
+}
+.keyboard button.lit {
+  background: #fffbe0 !important;
+  box-shadow: inset 0 0 0 4px #ffb84d;
+  translate: 0 4px;
+}
+@media (max-aspect-ratio: 1/1) {
+  #piano {
+    --tile: min(14vw, 10dvh);
+  }
+  .keyboard {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .keyboard div,
+  .keyboard div + div {
+    flex: none;
+    height: min(23dvh, 43vw);
+  }
+}
+[data-view='piano'] #home {
+  left: 3vw;
+}

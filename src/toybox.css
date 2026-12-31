@@ -246,3 +246,43 @@ body.switching #box {
   width: 100%;
   height: 100%;
 }
+@media (aspect-ratio > 1/1) {
+  #chest {
+    width: min(65vw, 148dvh, 1200px);
+  }
+  .shelves {
+    grid-template-columns: repeat(5, 1fr);
+    --row: 17.6cqw;
+    --play: 3.3cqw;
+  }
+}
+@media (aspect-ratio <= 1/1) {
+  #chest {
+    width: min(96vw, 50dvh);
+  }
+  #choosePiano {
+    grid-column: 2;
+  }
+}
+.piano-art {
+  background: #c6f4ec;
+  border: 3px solid #429887;
+  border-radius: 16%;
+  rotate: -3deg;
+}
+.piano-art img {
+  left: 17%;
+  top: 0;
+  height: 66%;
+}
+.piano-art:after {
+  content: '';
+  position: absolute;
+  inset: 54% 5% 6%;
+  border: 2px solid #534461;
+  border-radius: 10%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 10%, #534461 10% 18%, transparent 18% 28.57%)
+      top/100% 55% no-repeat,
+    repeating-linear-gradient(90deg, #fff 0 13%, #534461 13% 14.285%);
+}

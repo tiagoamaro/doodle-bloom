@@ -24,9 +24,9 @@ test.beforeEach(async ({ page, context }) => {
   await expect(page.locator('#chooseGrid')).toBeVisible()
 })
 
-test('all nine games open offline, demonstrate, reset and return home', async ({ page }) => {
+test('all ten games open offline, demonstrate, reset and return home', async ({ page }) => {
   const menu = page.locator('#chest button')
-  await expect(menu).toHaveCount(9)
+  await expect(menu).toHaveCount(10)
   for (const button of await menu.all()) {
     const game = (await button.getAttribute('id'))!.slice('choose'.length).toLowerCase()
     await test.step(game, async () => {
@@ -107,7 +107,7 @@ test('two fingers can hold a direction and jump together', async ({ page }) => {
 
 test('shelves show whole boards and leave room for the play buttons', async ({ page }) => {
   const boards = page.locator('#chest .board-art')
-  await expect(boards).toHaveCount(9)
+  await expect(boards).toHaveCount(10)
   for (const board of await boards.all()) {
     await expect(board).toBeInViewport({ ratio: 1 })
     await expect(board).toHaveCSS('clip-path', 'none')
@@ -196,4 +196,26 @@ test('stack fruit layers and top them with pear offline', async ({ page }) => {
   await expect(
     bakery.getByRole('img', { name: /Pineapple.*Peach.*Passion fruit.*Plum.*Pear topping/ }),
   ).toBeVisible()
+})
+
+test('piano accepts chords and plays alongside either pet', async ({ page }) => {
+  await page.locator('#choosePiano').tap()
+  const keys = page.locator('.keyboard button')
+  await expect(keys).toHaveCount(25)
+  await page.locator('.pets button').last().tap()
+  await expect(page.locator('.pianist')).toHaveAttribute('src', /\/dog\.webp$/)
+  const touch = await touchInput(page)
+  await touch('touchStart', [
+    { ...(await center(keys.first())), id: 1 },
+    { ...(await center(keys.last())), id: 2 },
+  ])
+  await expect(page.locator('.keyboard .lit')).toHaveCount(2)
+  await touch('touchEnd', [])
+  for (const choice of await page.locator('.songs button').all()) {
+    await choice.tap()
+    await expect(choice).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('.keyboard .lit')).toHaveCount(1)
+    await choice.tap()
+    await expect(page.locator('.keyboard .lit')).toHaveCount(0)
+  }
 })
