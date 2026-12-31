@@ -2,10 +2,15 @@ import { find, confetti } from './dom.ts'
 export const colors = ['#f45847', '#407aec']
 export let ctx: AudioContext | undefined,
   enabled = true
-export function pop(freq: number) {
+export function audioContext() {
   if (!enabled || !window.AudioContext) return
   ctx ??= new AudioContext()
   ctx.resume()
+  return ctx
+}
+export function pop(freq: number) {
+  const ctx = audioContext()
+  if (!ctx) return
   const osc = ctx.createOscillator(),
     gain = ctx.createGain(),
     t = ctx.currentTime
