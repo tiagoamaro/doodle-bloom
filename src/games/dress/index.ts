@@ -1,5 +1,5 @@
 import { find } from '../../shared/dom.ts'
-import { pop, celebrate } from '../../shared/effects.ts'
+import { pop } from '../../shared/effects.ts'
 import type { Game } from '../../shared/game.ts'
 import { themes, items, wear, type Outfit } from './rules.ts'
 import { art, footwear } from './art.ts'
@@ -44,12 +44,9 @@ export function mount(root: HTMLElement): Game {
   const options = items.map((item) =>
     button('.pieces', () => {
       stop()
-      const before = Object.keys(outfit).length
       outfit = wear(outfit, item, theme)
       render()
       pop(550)
-      const complete = items.length - 2
-      if (before < complete && Object.keys(outfit).length === complete) celebrate()
     }),
   )
   function render(current = outfit) {

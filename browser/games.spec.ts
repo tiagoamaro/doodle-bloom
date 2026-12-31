@@ -198,6 +198,17 @@ test('stack fruit layers and top them with pear offline', async ({ page }) => {
   ).toBeVisible()
 })
 
+test('a complete outfit stays on screen without confetti', async ({ page }) => {
+  await page.locator('#chooseDress').tap()
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const outfit = ['hat', 'necklace', 'shirt', 'gloves', 'pants', 'boots', 'glasses']
+  for (const item of outfit) {
+    await page.getByRole('button', { name: 'Pirate ' + item, exact: true }).tap()
+  }
+  await expect(page.locator('.pieces [aria-pressed=true]')).toHaveCount(outfit.length)
+  await expect(page.locator('#confetti > *')).toHaveCount(0, { timeout: 500 })
+})
+
 test('dress both pets and restore the mixed outfit after a demo', async ({ page }) => {
   await page.locator('#chooseDress').tap()
   const pick = (name: string) => page.getByRole('button', { name, exact: true })
