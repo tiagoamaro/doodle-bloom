@@ -29,5 +29,5 @@
   "description": "Eleven wordless games with a kitten and puppy, including Dress Up and Animal Piano. Play offline after the first download.",
   "display_override": ["standalone", "minimal-ui"],
   "prefer_related_applications": false,
-  "x_release": 36
+  "x_release": 37
 }
