@@ -24,9 +24,9 @@ test.beforeEach(async ({ page, context }) => {
   await expect(page.locator('#chooseGrid')).toBeVisible()
 })
 
-test('all ten games open offline, demonstrate, reset and return home', async ({ page }) => {
+test('all eleven games open offline, demonstrate, reset and return home', async ({ page }) => {
   const menu = page.locator('#chest button')
-  await expect(menu).toHaveCount(10)
+  await expect(menu).toHaveCount(11)
   for (const button of await menu.all()) {
     const game = (await button.getAttribute('id'))!.slice('choose'.length).toLowerCase()
     await test.step(game, async () => {
@@ -107,7 +107,7 @@ test('two fingers can hold a direction and jump together', async ({ page }) => {
 
 test('shelves show whole boards and leave room for the play buttons', async ({ page }) => {
   const boards = page.locator('#chest .board-art')
-  await expect(boards).toHaveCount(10)
+  await expect(boards).toHaveCount(11)
   for (const board of await boards.all()) {
     await expect(board).toBeInViewport({ ratio: 1 })
     await expect(board).toHaveCSS('clip-path', 'none')
@@ -196,6 +196,23 @@ test('stack fruit layers and top them with pear offline', async ({ page }) => {
   await expect(
     bakery.getByRole('img', { name: /Pineapple.*Peach.*Passion fruit.*Plum.*Pear topping/ }),
   ).toBeVisible()
+})
+
+test('dress both pets and restore the mixed outfit after a demo', async ({ page }) => {
+  await page.locator('#chooseDress').tap()
+  const pick = (name: string) => page.getByRole('button', { name, exact: true })
+  await pick('Pirate hat').tap()
+  await pick('Fashion').tap()
+  await pick('Fashion shoes').tap()
+  await pick('Puppy').tap()
+  await expect(page.locator('.model img')).toHaveAttribute('src', /dog\.webp$/)
+  await page.locator('#help').tap()
+  await page.keyboard.press('Escape')
+  await expect(pick('Fashion shoes')).toHaveAttribute('aria-pressed', 'true')
+  await pick('Pirate').tap()
+  await expect(pick('Pirate hat')).toHaveAttribute('aria-pressed', 'true')
+  await page.locator('#reset').tap()
+  await expect(page.locator('.pieces [aria-pressed=true]')).toHaveCount(0)
 })
 
 test('piano accepts chords and plays alongside either pet', async ({ page }) => {

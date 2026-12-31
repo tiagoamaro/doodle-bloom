@@ -1,3 +1,4 @@
+import { mount as dress } from './games/dress/index.ts'
 import { mount as piano } from './games/piano/index.ts'
 import { pop } from './shared/effects.ts'
 import { find, help, reset, confetti } from './shared/dom.ts'
@@ -15,6 +16,7 @@ import { mount as cake } from './games/cake/index.ts'
 const body = document.body
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const games = {
+  dress: dress(find('#dress')),
   piano: piano(find('#piano')),
   grid: grid(),
   race: race(),
