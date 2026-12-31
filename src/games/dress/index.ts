@@ -4,6 +4,9 @@ import type { Game } from '../../shared/game.ts'
 import { themes, items, wear, type Outfit } from './rules.ts'
 import { art, footwear } from './art.ts'
 export function mount(root: HTMLElement): Game {
+  const fashion = themes.indexOf('Fashion')
+  find('.dress-art svg').innerHTML =
+    art('shirt', fashion) + art('hat', fashion) + art('glasses', fashion)
   const clothes = find<SVGElement>('.clothes', root)
   const pet = find<HTMLImageElement>('.model img', root)
   const pets = root.querySelectorAll<HTMLButtonElement>('.dress-pets button')

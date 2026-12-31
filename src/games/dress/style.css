@@ -116,19 +116,18 @@ body:not([data-view='dress']) #dress {
   }
 }
 .dress-art {
+  overflow: hidden;
   background: #ffdfed;
   border: 3px solid #c16396;
   border-radius: 18%;
   rotate: 3deg;
 }
-.dress-art img {
-  left: 15%;
-  top: 18%;
-}
-.dress-art:after {
-  content: '';
+.board-art.dress-art :is(img, svg) {
   position: absolute;
-  inset: 0 26% 66%;
-  background: #ffbd30;
-  clip-path: polygon(0 15%, 30% 50%, 50% 0, 70% 50%, 100% 15%, 90% 100%, 10% 100%);
+  left: 0;
+  top: 4%;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 704/960;
 }
