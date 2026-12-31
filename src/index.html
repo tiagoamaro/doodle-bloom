@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="toybox.css" />
     <link rel="stylesheet" href="games/brush/style.css" />
     <link rel="stylesheet" href="games/piano/style.css" />
+    <link rel="stylesheet" href="games/dress/style.css" />
   </head>
   <body data-view="box">
     <button id="home" class="round" aria-label="Toy box">
@@ -69,8 +70,28 @@
           <button id="choosePiano" aria-label="Animal Piano">
             <span class="board-art piano-art"><img src="/cat.webp" alt="" /></span>
           </button>
+          <button id="chooseDress" aria-label="Dress Up">
+            <span class="board-art dress-art"><img src="/dog.webp" alt="" /></span>
+          </button>
         </div>
       </div>
+    </div>
+    <div id="dress">
+      <div class="themes"></div>
+      <div class="fitting">
+        <div class="model">
+          <img src="/cat.webp" alt="" /><svg
+            class="clothes"
+            viewBox="0 -64 512 576"
+            aria-hidden="true"
+          ></svg>
+        </div>
+        <div class="dress-pets">
+          <button aria-label="Kitten" aria-pressed="true"><img src="/cat.webp" alt="" /></button>
+          <button aria-label="Puppy" aria-pressed="false"><img src="/dog.webp" alt="" /></button>
+        </div>
+      </div>
+      <div class="pieces"></div>
     </div>
     <div id="piano">
       <div class="concert">

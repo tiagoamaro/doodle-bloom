@@ -251,17 +251,14 @@ body.switching #box {
     width: min(65vw, 148dvh, 1200px);
   }
   .shelves {
-    grid-template-columns: repeat(5, 1fr);
-    --row: 17.6cqw;
-    --play: 3.3cqw;
+    grid-template-columns: repeat(6, 1fr);
+    --row: 15cqw;
+    --play: 2.7cqw;
   }
 }
 @media (aspect-ratio <= 1/1) {
   #chest {
     width: min(96vw, 50dvh);
-  }
-  #choosePiano {
-    grid-column: 2;
   }
 }
 .piano-art {
