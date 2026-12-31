@@ -16,7 +16,7 @@ body:not([data-view='dress']) #dress {
   justify-content: center;
   gap: 3vmin;
   --unit: min(15dvh, 9vw, 106px);
-  --pet: min(52dvh, 36vw, 485px);
+  --pet: min(55dvh, 39vw, 610px);
   --piece: min(19dvh, 11vw, 130px);
 }
 #dress button {
@@ -66,7 +66,7 @@ body:not([data-view='dress']) #dress {
 .model {
   position: relative;
   width: var(--pet);
-  aspect-ratio: 512/576;
+  aspect-ratio: 704/1040;
   background: #fff7ebbf;
   border-radius: 48%;
 }
@@ -89,13 +89,18 @@ body:not([data-view='dress']) #dress {
 @media (max-aspect-ratio: 1/1) {
   #dress {
     flex-direction: column;
-    --unit: min(9dvh, 19vw);
-    --pet: min(32dvh, 64vw);
-    --piece: min(9.8dvh, 23vw);
+    --unit: min(7.5dvh, 19vw);
+    --pet: min(27dvh, 68vw);
+    --piece: min(9dvh, 18vw);
     gap: 1.5dvh;
   }
   .themes {
     grid-template-columns: repeat(4, auto);
+  }
+  .pieces {
+    display: flex;
+    flex-wrap: wrap;
+    width: calc(5 * var(--piece) + 4.1vmin);
   }
   .fitting {
     display: flex;
