@@ -1,3 +1,4 @@
+import { blank, play as takeTurn, type Board } from './rules.ts'
 import { demoMode } from '../../shared/play-tools.ts'
 import type { Game } from '../../shared/game.ts'
 import { pop, celebrate, colors } from '../../shared/effects.ts'
@@ -6,19 +7,8 @@ export function mount(): Game {
   const cells = find('#cells'),
     paper = find<HTMLCanvasElement>('#paper'),
     paw = find<SVGSVGElement>('#paw')
-  type Board = { moves: (number | null)[]; turn: number; done: false | 'tie' | number[] }
+
   const players = [...document.querySelectorAll('aside')]
-  const lines = [
-    [0, 1, 2],
-    [3, 4, 5],
-    [6, 7, 8],
-    [0, 3, 6],
-    [1, 4, 7],
-    [2, 5, 8],
-    [0, 4, 8],
-    [2, 4, 6],
-  ]
-  const blank = (): Board => ({ moves: Array(9).fill(null), turn: 0, done: false })
   let game = blank(),
     saved: Board | null = null,
     timer: number
@@ -145,15 +135,10 @@ export function mount(): Game {
     )
   }
   function play(i: number) {
-    if (game.done || game.moves[i] !== null) return
-    let p = game.turn
-    game.moves[i] = p
+    const p = game.turn
+    if (!takeTurn(game, i)) return
     mark(c, p, ...pos(i), 99)
-    game.done =
-      lines.find((row) => row.every((n) => game.moves[n] === p)) ||
-      (!game.moves.includes(null) && 'tie')
-    if (!game.done) game.turn = 1 - p
-    else if (game.done !== 'tie') celebrate()
+    if (game.done && game.done !== 'tie') celebrate()
     pop(game.done ? 760 : p ? 360 : 510)
     update()
     finish()
