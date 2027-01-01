@@ -43,6 +43,22 @@ test('all eleven games open offline, demonstrate, reset and return home', async 
   }
 })
 
+test('starting help during the final meal keeps the tutorial food visible', async ({ page }) => {
+  await page.locator('#chooseFeed').tap()
+  await page.clock.install()
+  await page.clock.pauseAt(new Date(Date.now() + 1000))
+  for (let i = 0; i < 5; i++) {
+    const food = await page.locator('.wish img').getAttribute('alt')
+    await page.locator('[data-food="' + food + '"]').press('Enter')
+    if (i < 4) await page.clock.runFor(1200)
+  }
+  await page.locator('#help').press('Enter')
+  await page.clock.runFor(1200)
+  await expect(page.locator('.hint-food')).toBeVisible()
+  await page.clock.runFor(1500)
+  await expect(page.locator('#feed')).toHaveClass(/complete/)
+})
+
 test('drag a meal, then finish with the keyboard', async ({ page }) => {
   await page.locator('#chooseFeed').tap()
   async function choice() {
