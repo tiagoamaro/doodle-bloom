@@ -1,3 +1,4 @@
+import { demoMode } from '../../shared/play-tools.ts'
 import { find } from '../../shared/dom.ts'
 import { audioContext, celebrate } from '../../shared/effects.ts'
 import type { Game } from '../../shared/game.ts'
@@ -113,7 +114,7 @@ export function mount(root: HTMLElement): Game {
   function stop() {
     clearTimeout(timer)
     active = -1
-    document.body.classList.remove('demo')
+    demoMode(false)
     choices.forEach((b) => b.setAttribute('aria-pressed', 'false'))
     fingers.clear()
     silence()
@@ -126,7 +127,7 @@ export function mount(root: HTMLElement): Game {
   function perform(index: number, demo = false) {
     stop()
     active = index
-    document.body.classList.toggle('demo', demo)
+    demoMode(demo)
     choices[index].setAttribute('aria-pressed', 'true')
     const song = songs[index]
     let cursor = 0

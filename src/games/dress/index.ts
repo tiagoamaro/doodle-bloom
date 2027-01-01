@@ -1,3 +1,4 @@
+import { demoMode } from '../../shared/play-tools.ts'
 import { find } from '../../shared/dom.ts'
 import { pop } from '../../shared/effects.ts'
 import type { Game } from '../../shared/game.ts'
@@ -78,12 +79,12 @@ export function mount(root: HTMLElement): Game {
   )
   function stop() {
     clearTimeout(timer)
-    document.body.classList.remove('demo')
+    demoMode(false)
     render()
   }
   function demo() {
     if (timer && document.body.classList.contains('demo')) return stop()
-    document.body.classList.add('demo')
+    demoMode(true)
     let sample: Outfit = {}
     let step = 0
     function next() {
