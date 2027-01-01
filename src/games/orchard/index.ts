@@ -1,3 +1,4 @@
+import { center, clamp, fruitX, goal, needsFrame, nextDrop } from './rules.ts'
 import { demoMode } from '../../shared/play-tools.ts'
 import type { Game } from '../../shared/game.ts'
 import { pop, celebrate } from '../../shared/effects.ts'
@@ -11,8 +12,8 @@ export function mount(): Game {
     guide = find<HTMLImageElement>('#guide')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const fresh = () => ({
-    x: 0.5,
-    target: 0.5,
+    x: center,
+    target: center,
     drop: 0.26,
     progress: 0,
     who: 0,
@@ -75,7 +76,7 @@ export function mount(): Game {
   highlight()
   const names = ['Kitten', 'Puppy']
   const art = ['cat.webp', 'dog.webp']
-  const slots = Array.from({ length: 5 }, () => {
+  const slots = Array.from({ length: goal }, () => {
     const slot = document.createElement('span')
     slot.innerHTML = '<img src="apple.webp" alt=""><img class="catcher" alt="" hidden>'
     harvest.append(slot)
@@ -100,39 +101,36 @@ export function mount(): Game {
     harvest.setAttribute(
       'aria-label',
       state.score +
-        ' of 5 apples, ' +
+        ' of ' +
+        goal +
+        ' apples, ' +
         names[state.who] +
-        (state.score === 5 ? ' caught the last one' : ' catching'),
+        (state.score === goal ? ' caught the last one' : ' catching'),
     )
-    field.classList.toggle('complete', state.score === 5)
+    field.classList.toggle('complete', state.score === goal)
     guide.src = art[state.who]
     guide.alt = names[state.who]
     controls.hidden = !!savedState
   }
-  function dropX() {
-    const wave = Math.sin(Math.PI * Math.min(1, state.progress) * 1.5)
-    return clamp(state.drop + (state.drop < 0.5 ? 1 : -1) * wave * state.sway)
-  }
-  const clamp = (x: number) => Math.min(0.86, Math.max(0.14, x))
   function render() {
     if (!field.clientHeight) return
     const end = (carrier.offsetTop / field.clientHeight) * 100
     carrier.style.left = state.x * 100 + '%'
-    fruit.style.left = dropX() * 100 + '%'
+    fruit.style.left = fruitX(state) * 100 + '%'
     fruit.style.top = 14 + (end - 17) * state.progress + '%'
     const room = (carrier.offsetWidth / field.clientWidth) * 1.12
     if (state.x < room) carrier.classList.remove('left-pal')
     if (state.x > 1 - room) carrier.classList.add('left-pal')
-    fruit.hidden = state.hit || state.score === 5
+    fruit.hidden = state.hit || state.score === goal
   }
   function next() {
-    if (savedState && state.score === 5) {
+    if (savedState && state.score === goal) {
       restore()
       return
     }
     state.hit = false
     state.progress = 0
-    state.drop = savedState ? 0.74 : (state.drop < 0.5 ? 0.56 : 0.15) + Math.random() * 0.29
+    state.drop = savedState ? 0.74 : nextDrop(state.drop)
     state.delay = savedState ? 300 : 320 - level * 60
     state.who = 1 - state.who
     state.sway = savedState ? 0 : levels[level].sway
@@ -172,14 +170,14 @@ export function mount(): Game {
         { duration: 440 },
       )
     }
-    if (state.score === 5) {
-      state.target = 0.5
+    if (state.score === goal) {
+      state.target = center
       state.delay = 1650
       celebrate()
     }
   }
   function advance(dt: number) {
-    if (!savedState && arrow && state.score < 5)
+    if (!savedState && arrow && state.score < goal)
       state.target = clamp(state.target + arrow * dt * 0.00085)
     if (savedState && state.progress > 0.32 && !state.hit) state.target = state.drop
     const speed = savedState ? 0.00054 : 0.0017
@@ -187,14 +185,14 @@ export function mount(): Game {
       Math.sign(state.target - state.x) * Math.min(Math.abs(state.target - state.x), speed * dt)
     if (state.delay > 0) state.delay -= dt
     else if (state.hit) {
-      if (state.score < 5 || savedState) next()
+      if (state.score < goal || savedState) next()
     } else {
       if (state.progress === 0) state.sway = savedState ? 0 : levels[level].sway
       state.progress += dt / (savedState ? 2600 : levels[level].duration)
       if (
         state.progress >= 0.96 &&
         state.progress <= 1.09 &&
-        Math.abs(state.x - dropX()) < (basket.offsetWidth / field.clientWidth) * 0.53
+        Math.abs(state.x - fruitX(state)) < (basket.offsetWidth / field.clientWidth) * 0.53
       )
         catchFruit()
       else if (state.progress > 1.52) next()
@@ -213,10 +211,11 @@ export function mount(): Game {
       elapsed -= dt
     }
     render()
-    frame = requestAnimationFrame(tick)
+    running = needsFrame(state, !!savedState)
+    if (running) frame = requestAnimationFrame(tick)
   }
   function steer(e: PointerEvent) {
-    if (!running || savedState || state.score === 5) return
+    if (!running || savedState || state.score === goal) return
     const r = field.getBoundingClientRect()
     state.target = clamp((e.clientX - r.left) / r.width)
   }
@@ -254,14 +253,14 @@ export function mount(): Game {
     state.score = 3
     state.catches = [1, 0, 1]
     demoMode(true)
-    display()
-    render()
+    start()
   }
   function start() {
-    running = true
-    last = performance.now()
     display()
     render()
+    if (running || !needsFrame(state, !!savedState)) return
+    running = true
+    last = performance.now()
     frame = requestAnimationFrame(tick)
   }
   function stop() {
@@ -274,8 +273,7 @@ export function mount(): Game {
     restore()
     state = fresh()
     confetti.replaceChildren()
-    display()
-    render()
+    start()
     pop(340)
   }
   display()
