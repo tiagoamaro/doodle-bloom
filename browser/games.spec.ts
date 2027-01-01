@@ -88,6 +88,30 @@ test('animal calls load when Memory opens and the deck survives a return home', 
   await expect(page.locator('#deck button').first()).toBeDisabled()
 })
 
+test('Orchard can demonstrate and restart after the fifth catch', async ({ page }) => {
+  await page.clock.install()
+  await page.clock.pauseAt(new Date(Date.now() + 1000))
+  await page.locator('#chooseApples').press('Enter')
+  const fruit = page.locator('#fruit')
+  const field = await center(page.locator('#orchard'))
+  async function catchApple() {
+    const apple = await center(fruit)
+    await page.touchscreen.tap(apple.x, field.y)
+    await page.clock.runFor(5000)
+  }
+  await page.clock.runFor(700)
+  for (let i = 0; i < 5; i++) await catchApple()
+  const harvest = page.locator('#harvest')
+  await expect(harvest).toHaveAccessibleName(/5 of 5/)
+  await page.locator('#help').press('Enter')
+  await page.clock.runFor(9000)
+  await expect(page.locator('body')).not.toHaveClass(/demo/)
+  await expect(harvest).toHaveAccessibleName(/5 of 5/)
+  await page.locator('#reset').press('Enter')
+  await catchApple()
+  await expect(harvest).toHaveAccessibleName(/1 of 5/)
+})
+
 test('drag a meal, then finish with the keyboard', async ({ page }) => {
   await page.locator('#chooseFeed').tap()
   async function choice() {
