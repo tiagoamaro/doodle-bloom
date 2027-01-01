@@ -112,7 +112,7 @@ export function mount(root: HTMLElement): Game {
   function demo() {
     if (backup) return stop()
     if (busy && !state.done) return
-    clearDrag()
+    stop()
     backup = state
     demoMode(true)
     clearRound(root)
