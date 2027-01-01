@@ -1,4 +1,4 @@
-import { shuffled } from '../../shared/shuffle.ts'
+import { deal, fresh, pairCounts, reveal, settlePair } from './rules.ts'
 import { demoMode } from '../../shared/play-tools.ts'
 import type { Game } from '../../shared/game.ts'
 import { starIcon } from '../../shared/stars.ts'
@@ -24,7 +24,6 @@ export function mount(): Game {
     'Lion',
     'Butterfly',
   ]
-  const pairCounts = [2, 3, 6, 8, 12]
   const previous = new Map<number, Set<number>>()
 
   // Warm each deck's small clips before the second flip. Use the same audio
@@ -127,26 +126,10 @@ export function mount(): Game {
     points.append(panel)
     return panel
   })
-  function deal() {
-    const count = pairCounts[level]
-    // Reserve elephant, zebra and lion for the largest board.
-    const pool = shuffled(Array.from({ length: level === 4 ? calls.length : 10 }, (_, i) => i))
-    const animals = pool.slice(0, count)
-    const last = previous.get(level)
-    if (last && animals.every((id) => last.has(id))) animals[count - 1] = pool[count]
-    previous.set(level, new Set(animals))
-    return shuffled([...animals, ...animals])
-  }
-  function fresh(demo = false) {
-    const cards = demo ? [0, 1, 1, 0] : deal()
-    return {
-      cards,
-      owners: cards.map(() => -1),
-      turn: 0,
-      scores: [0, 0],
-      open: [] as number[],
-      done: false,
-    }
+  function newRound() {
+    const cards = deal(level, calls.length, previous.get(level))
+    previous.set(level, new Set(cards))
+    return fresh(cards)
   }
   function draw() {
     const n = backup ? 0 : level
@@ -203,8 +186,7 @@ export function mount(): Game {
   }
   function flip(i: number) {
     const s = state
-    if (s.done || s.open.length === 2 || s.open.includes(i) || s.owners[i] >= 0) return
-    s.open.push(i)
+    if (!reveal(s, i)) return
     paint()
     pop(s.open.length === 1 ? 410 : 520)
     if (s.open.length < 2) return
@@ -213,16 +195,9 @@ export function mount(): Game {
     timer = window.setTimeout(settle, match ? 620 : 1350)
   }
   function settle(animate = true) {
-    const s = state,
-      [a, b] = s.open
-    if (s.cards[a] === s.cards[b]) {
-      s.owners[a] = s.owners[b] = s.turn
-      s.scores[s.turn]++
-      if (animate) callAnimal(s.cards[a])
-      s.done = s.owners.every((v) => v >= 0)
-    }
-    s.open = []
-    s.turn = 1 - s.turn
+    const s = state
+    const animal = settlePair(s)
+    if (animate && animal !== undefined) callAnimal(animal)
     paint()
     if (s.done && animate) {
       celebrate()
@@ -258,7 +233,7 @@ export function mount(): Game {
     if (state.open.length === 2) return
     quiet()
     backup = state
-    state = fresh(true)
+    state = fresh([0, 1, 1, 0])
     demoMode(true)
     confetti.replaceChildren()
     draw()
@@ -269,13 +244,13 @@ export function mount(): Game {
     clearTimeout(timer)
     stop()
     confetti.replaceChildren()
-    state = fresh()
+    state = newRound()
     draw()
     pop(350)
   }
   function prepare() {
     if (state) return
-    state = fresh()
+    state = newRound()
     draw()
   }
   return { prepare, reset, stop, demo }
