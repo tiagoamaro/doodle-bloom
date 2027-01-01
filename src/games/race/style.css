@@ -1,0 +1,194 @@
+[data-view='race'] #home {
+  left: 2vw;
+}
+[data-view='race'] nav {
+  right: 2vw;
+  transform: none;
+}
+[data-view='race'] #reset {
+  right: 2vw;
+  bottom: 3dvh;
+  top: auto;
+  width: var(--btn);
+}
+#race {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: min(80vw, 147dvh, 1620px);
+  aspect-ratio: 1.5;
+  background: url(/art/race-castle.webp) center/100% 100%;
+  border-radius: 2%;
+  box-shadow: 0 6px 30px #57333640;
+}
+#race > * {
+  position: absolute;
+}
+#race svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#race :is(.tile, .racer, .surprise, .bubble, .spark) {
+  translate: -50% -50%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+#race .tile {
+  width: 5.85%;
+  border-radius: 47% 54% 45% 52%;
+  background: var(--c);
+  border: 0.25cqw solid var(--edge);
+  box-shadow:
+    0 0.42cqw var(--edge),
+    inset 0 0 0 0.31cqw #fff9;
+  rotate: var(--angle);
+}
+#race .special {
+  background: #fffbea;
+  width: 6.65%;
+  border-color: #a76040;
+  box-shadow:
+    0 0.45cqw #ac6740,
+    inset 0 0 0 0.28cqw #ffce69;
+}
+#race .tile:not(.special):after {
+  content: '';
+  width: 24%;
+  aspect-ratio: 1;
+  background: #ffffffba;
+  border-radius: 50%;
+}
+#race :is(.picture, .surprise, .bubble) {
+  background-image: url(/art/race-surprises.webp);
+  background-size: 400% 300%;
+  background-position: var(--icon);
+}
+#race .picture {
+  width: 87%;
+  aspect-ratio: 1;
+}
+#race :is(.racer, .portrait) {
+  background-image: url(/art/race-racers.webp);
+  background-size: 400% 200%;
+  background-position: var(--pose, 0%) var(--row, 0%);
+  filter: drop-shadow(0.13cqw 0.35cqw 0.1cqw #61360b59);
+}
+.racer {
+  width: 9.4%;
+  z-index: 3;
+  transform-origin: center 80%;
+  pointer-events: none;
+}
+#race .surprise {
+  width: 15%;
+  z-index: 6;
+  pointer-events: none;
+}
+#die {
+  bottom: 5%;
+  right: 3%;
+  width: 21%;
+  aspect-ratio: 1.86;
+  background: #ffcc7c;
+  border: 0.38cqw solid #754637;
+  box-shadow:
+    0 0.68cqw #935538,
+    inset 0 0 0 0.55cqw #fff7ca;
+  border-radius: 6cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55cqw;
+  z-index: 5;
+}
+#die.dog {
+  background: #9edaff;
+  --row: 100%;
+}
+#die[hidden] {
+  display: none;
+}
+#die .portrait {
+  width: 46%;
+  aspect-ratio: 1;
+}
+.pips {
+  width: 39%;
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6%;
+  padding: 5%;
+  background: #fffef0;
+  border: 0.3cqw solid #69404c;
+  box-shadow: 0 0.4cqw #c18b64;
+  border-radius: 24%;
+  rotate: 8deg;
+}
+.pips b {
+  border-radius: 50%;
+  background: #513851;
+}
+#race .bubble {
+  width: max(44px, 12cqw);
+  z-index: 8;
+}
+#race .spark {
+  width: 1%;
+  border-radius: 35%;
+  pointer-events: none;
+  z-index: 7;
+}
+.demo #die {
+  outline: 4px dashed #f98638;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #die:enabled .pips,
+  #race .bubble {
+    animation: invite 1.45s ease-in-out infinite;
+  }
+  #race .winner {
+    animation: race-win 0.6s ease-in-out infinite alternate;
+  }
+}
+@keyframes race-win {
+  to {
+    transform: translateY(-20%) scale(1.5) rotate(6deg);
+  }
+}
+@media (min-aspect-ratio: 5/4) {
+  [data-view='race'] nav {
+    flex-direction: column;
+  }
+}
+@media (max-aspect-ratio: 5/4) {
+  #race {
+    width: min(96vw, 117dvh);
+    margin-top: 9dvh;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  #race {
+    --board: min(98vw, 66dvh);
+    width: var(--board);
+    aspect-ratio: 1;
+    /* Reserve the space the die hangs into, so both stay centered on screen. */
+    margin: 5dvh 0 calc(var(--board) * 0.22);
+  }
+  #die {
+    width: 35%;
+    right: 32.5%;
+    bottom: auto;
+    top: 102%;
+    border-radius: 12cqw;
+  }
+  #race .racer {
+    width: 11%;
+  }
+  #race .bubble {
+    width: max(44px, 15cqw);
+  }
+}

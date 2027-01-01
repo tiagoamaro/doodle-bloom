@@ -118,16 +118,71 @@ test('Race cancels a roll on reset and passes the next turn', async ({ page }) =
   await page.clock.pauseAt(new Date(Date.now() + 1000))
   const die = page.locator('#die')
   await die.press('Enter')
-  await page.clock.runFor(600)
+  // Even a one, the shortest roll, is still tumbling.
+  await page.clock.runFor(300)
   await expect(die).toBeDisabled()
   await page.locator('#reset').press('Enter')
   await page.clock.runFor(4000)
-  await expect(page.getByRole('img', { name: 'Cat, 0 of 18' })).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Cat, 0 of 36' })).toBeVisible()
   await expect(die).toHaveAccessibleName('Roll for cat')
   await die.press('Enter')
   await page.clock.runFor(4000)
   await expect(die).toHaveAccessibleName('Roll for puppy')
   await expect(die).toBeEnabled()
+})
+
+test('Race closes its demo while bubbles float and restores the match', async ({ page }) => {
+  await page.locator('#chooseRace').tap()
+  await page.clock.install()
+  await page.clock.pauseAt(new Date(Date.now() + 1000))
+  await page.locator('#help').press('Enter')
+  const bubble = page.locator('#race .bubble')
+  const step = 50
+  const longestDemo = 15000
+  for (let elapsed = 0; elapsed < longestDemo && !(await bubble.count()); elapsed += step)
+    await page.clock.runFor(step)
+  await expect(bubble.first()).toBeVisible()
+  await page.locator('#help').press('Enter')
+  await page.clock.runFor(longestDemo)
+  await expect(page.locator('body')).not.toHaveClass(/demo/)
+  await expect(bubble).toHaveCount(0)
+  await expect(page.getByRole('img', { name: 'Cat, 0 of 36' })).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Puppy, 0 of 36' })).toBeVisible()
+  await expect(page.locator('#die')).toBeEnabled()
+})
+
+test('a Race hop starts where the racer was standing', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.locator('#chooseRace').tap()
+  await expect(page.locator('#race')).toBeVisible()
+  await expect(page.locator('.lifted-toy')).toHaveCount(0)
+  const cat = page.locator('#race .racer').first()
+  const standing = await center(cat)
+  await page.locator('#die').press('Enter')
+  const takeoff = await cat.evaluate(async (el) => {
+    while (!el.getAnimations().length) await new Promise(requestAnimationFrame)
+    const [hop] = el.getAnimations()
+    hop.pause()
+    hop.currentTime = 0
+    const box = el.getBoundingClientRect()
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+  })
+  expect(takeoff.x).toBeCloseTo(standing.x, 0)
+  expect(takeoff.y).toBeCloseTo(standing.y, 0)
+})
+
+test('the Race die stays on screen at every shape', async ({ page }) => {
+  await page.locator('#chooseRace').tap()
+  for (const [width, height] of [
+    [320, 568],
+    [700, 700],
+    [768, 800],
+    [768, 1024],
+    [1024, 768],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await expect(page.locator('#die')).toBeInViewport({ ratio: 1 })
+  }
 })
 
 test('drag a meal, then finish with the keyboard', async ({ page }) => {

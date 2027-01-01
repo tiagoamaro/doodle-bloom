@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="games/piano/style.css" />
     <link rel="stylesheet" href="games/dress/style.css" />
     <link rel="stylesheet" href="games/mixer/style.css" />
+    <link rel="stylesheet" href="games/race/style.css" />
   </head>
   <body data-view="box">
     <button id="home" class="round" aria-label="Toy box">
@@ -247,12 +248,12 @@
       </div>
     </div>
     <div id="race">
-      <div id="tracks">
-        <div class="lane"><img src="/cat.webp" alt="Cat" /></div>
-        <div class="lane"><img src="/dog.webp" alt="Puppy" /></div>
-      </div>
+      <svg viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true">
+        <polyline stroke="#8d5139" stroke-width="3.6" />
+        <polyline stroke="#ffd78f" stroke-width="2.6" />
+      </svg>
       <button id="die" aria-label="Roll for cat">
-        <img alt="" src="/cat.webp" /><span class="stage"><span id="face"></span></span>
+        <span class="portrait"></span><span class="pips"></span>
       </button>
     </div>
     <nav>
