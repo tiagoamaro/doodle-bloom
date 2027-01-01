@@ -35,3 +35,12 @@ export function selectPaint(current: Recipe, paint: Paint): Recipe {
     ? { first: current.first, second: paint, color: mix(current.first, paint) }
     : { first: paint, color: paint }
 }
+
+export function impression(random = Math.random) {
+  return {
+    angle: (random() - 0.5) * 0.4,
+    size: 204 + 18 * random(),
+    blur: 1 + 3 * random(),
+    opacity: 0.77 + 0.2 * random(),
+  }
+}

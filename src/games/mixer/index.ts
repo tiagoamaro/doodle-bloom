@@ -1,3 +1,4 @@
+import { stamp } from './stamp.ts'
 import { find } from '../../shared/dom.ts'
 import { pop } from '../../shared/effects.ts'
 import type { Game } from '../../shared/game.ts'
@@ -11,6 +12,7 @@ export function mount(root: HTMLElement): Game {
   const { width, height } = canvas
   const recipe = find('.recipe', root)
   const slots = recipe.querySelectorAll<HTMLElement>('i')
+  const prints = find<HTMLImageElement>('img[hidden]', root)
   const artists = root.querySelectorAll<HTMLButtonElement>('.artist')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const fingers = new Map<number, Point>()
@@ -139,22 +141,7 @@ export function mount(root: HTMLElement): Game {
   }
   canvas.onlostpointercapture = (e) => fingers.delete(e.pointerId)
   function paw(x: number, y: number, index: number) {
-    pen.save()
-    pen.translate(x, y)
-    pen.rotate(index ? 0.32 : -0.32)
-    pen.fillStyle = inks[current.color]
-    for (const [dx, dy, r] of [
-      [0, 32, 66],
-      [-95, -26, 26],
-      [-38, -78, 30],
-      [38, -78, 30],
-      [95, -26, 26],
-    ]) {
-      pen.beginPath()
-      pen.arc(dx, dy, r, 0, 2 * Math.PI)
-      pen.fill()
-    }
-    pen.restore()
+    stamp(pen, prints, index, x, y, inks[current.color])
     giggle(index, current.color)
     pop(index ? 490 : 390)
   }
