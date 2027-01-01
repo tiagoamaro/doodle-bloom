@@ -1,3 +1,4 @@
+import { finish, resolveTurn, rollDie } from './rules.ts'
 import { demoMode } from '../../shared/play-tools.ts'
 import type { Game } from '../../shared/game.ts'
 import { pop, celebrate } from '../../shared/effects.ts'
@@ -13,11 +14,9 @@ export function mount(): Game {
   let match = fresh(),
     beforeRoll: ReturnType<typeof fresh> | null = null,
     backup: ReturnType<typeof fresh> | null = null,
-    busy = false,
     epoch = 0
   const pause = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms))
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  const finish = 18
   function locate(el: HTMLElement, i: number) {
     el.style.setProperty('--x', String(Math.min(i, finish - i)))
     el.style.setProperty('--y', String(i < 9 ? 0 : i === 9 ? 0.65 : 1.3))
@@ -83,6 +82,7 @@ export function mount(): Game {
     }
   }
   function paint() {
+    const busy = beforeRoll !== null
     lanes.forEach((lane, p) => {
       locate(racers[p], match.places[p])
       Array.from(lane.children)
@@ -136,11 +136,11 @@ export function mount(): Game {
     flipAnimation = null
   }
   async function roll(count: number) {
-    if (busy || match.won) return
+    if (beforeRoll || match.won) return
     const token = epoch,
       p = match.turn
     beforeRoll = { ...match, places: match.places.slice() }
-    busy = true
+    const result = resolveTurn(match.places[p], p, count)
     paint()
     pop(340)
     tumble(count)
@@ -149,7 +149,7 @@ export function mount(): Game {
     match.value = count
     pop(280)
     await pause(390)
-    for (let i = 0; i < count && match.places[p] < finish; i++) {
+    for (let i = 0; match.places[p] < result.destination; i++) {
       if (token !== epoch) return
       match.places[p]++
       paint()
@@ -166,14 +166,13 @@ export function mount(): Game {
       await pause(415)
     }
     if (token !== epoch) return
-    match.won = match.places[p] === finish
+    match.won = result.won
     if (match.won) {
       celebrate()
       pop(830)
-    } else await handoff(1 - p, token)
+    } else await handoff(result.turn, token)
     if (token !== epoch) return
     beforeRoll = null
-    busy = false
     paint()
   }
   function clearRace() {
@@ -182,7 +181,6 @@ export function mount(): Game {
     die.classList.remove('flipping')
     face.parentElement!.getAnimations({ subtree: true }).forEach((a) => a.cancel())
     epoch++
-    busy = false
     confetti.replaceChildren()
     match = backup ?? beforeRoll ?? match
     beforeRoll = null
@@ -192,7 +190,7 @@ export function mount(): Game {
   }
   async function demonstrate() {
     if (backup) return clearRace()
-    if (busy) return
+    if (beforeRoll) return
     backup = match
     match = fresh()
     match.places = [9, 10]
@@ -209,7 +207,7 @@ export function mount(): Game {
     await pause(1900)
     if (epoch === token) clearRace()
   }
-  die.onclick = () => roll(1 + Math.floor(Math.random() * 6))
+  die.onclick = () => roll(rollDie())
   function restart() {
     beforeRoll = null
     backup = null
