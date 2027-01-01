@@ -18,7 +18,8 @@ async function install(stale?: string) {
         const path = request.url.slice(scope.length)
         if (path && path !== 'index.html' && path !== 'manifest.json') continue
         const file = new URL(path || 'index.html', dist)
-        const body = path === stale ? '<script src="old.js"></script>' : readFileSync(file, 'utf8')
+        const old = path === 'manifest.json' ? '{"x_release":1}' : '<script src="old.js"></script>'
+        const body = path === stale ? old : readFileSync(file, 'utf8')
         // Fetch enforces the same request integrity checks as Cache.addAll.
         await fetch('data:text/plain,' + encodeURIComponent(body), { integrity: request.integrity })
       }
@@ -52,8 +53,8 @@ async function install(stale?: string) {
 test('activate a complete offline release', async () => {
   assert.equal(await install(), true)
 })
-for (const path of ['', 'index.html']) {
-  test('reject stale HTML at ./' + path + ' even with the current manifest', async () => {
+for (const path of ['', 'index.html', 'manifest.json']) {
+  test('reject a stale response at ./' + path + ' before activating', async () => {
     await assert.rejects(install(path), /fetch failed/)
   })
 }
