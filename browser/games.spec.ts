@@ -59,6 +59,17 @@ test('starting help during the final meal keeps the tutorial food visible', asyn
   await expect(page.locator('#feed')).toHaveClass(/complete/)
 })
 
+for (const game of ['Dress', 'Piano']) {
+  test(game + ' labels the tutorial toggle', async ({ page }) => {
+    await page.locator('#choose' + game).tap()
+    const help = page.locator('#help')
+    await help.tap()
+    await expect(help).toHaveAccessibleName('Close tutorial', { timeout: 1000 })
+    await help.tap()
+    await expect(help).toHaveAccessibleName('Show how to play')
+  })
+}
+
 test('drag a meal, then finish with the keyboard', async ({ page }) => {
   await page.locator('#chooseFeed').tap()
   async function choice() {
