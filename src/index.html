@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="games/brush/style.css" />
     <link rel="stylesheet" href="games/piano/style.css" />
     <link rel="stylesheet" href="games/dress/style.css" />
+    <link rel="stylesheet" href="games/mixer/style.css" />
   </head>
   <body data-view="box">
     <button id="home" class="round" aria-label="Toy box">
@@ -78,8 +79,26 @@
               ></svg
             ></span>
           </button>
+          <button id="chooseMixer" aria-label="Color Mixer">
+            <span class="board-art mixer-art"><img src="/art/painter-cat.webp" alt="" /></span>
+          </button>
         </div>
       </div>
+    </div>
+    <div id="mixer">
+      <button class="artist" aria-label="Paint with kitten">
+        <img draggable="false" src="/art/painter-cat.webp" alt="" /><i></i>
+      </button>
+      <button class="artist" aria-label="Paint with puppy">
+        <img draggable="false" src="/art/painter-dog.webp" alt="" /><i></i>
+      </button>
+      <div class="recipe" role="img" aria-live="polite">
+        <i></i><span>+</span><i></i><span>=</span><i></i>
+      </div>
+      <div class="paper">
+        <canvas width="1200" height="840" aria-label="Finger painting"></canvas>
+      </div>
+      <div class="paints"></div>
     </div>
     <div id="dress">
       <div class="themes"></div>

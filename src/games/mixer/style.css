@@ -1,0 +1,192 @@
+.flying-paint {
+  position: fixed;
+  width: clamp(20px, 5vmin, 42px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 2px solid #623f55;
+  border-radius: 55% 45% 64% 38%;
+  box-shadow: inset 3px 4px #fff6;
+  pointer-events: none;
+  z-index: 3;
+}
+body:not([data-view='mixer']) #mixer {
+  display: none;
+}
+[data-view='mixer'] #home {
+  left: 3vw;
+}
+[data-view='mixer'] #reset {
+  top: auto;
+  bottom: 3dvh;
+  right: 3vw;
+  width: var(--btn);
+}
+#mixer {
+  --sheet: min(50vw, 78dvh, 780px);
+  --pot: min(10vw, 14dvh, 126px);
+  --pet: min(23vw, 39dvh, 360px);
+  display: grid;
+  grid-template-columns: var(--pet) var(--sheet) var(--pet);
+  justify-items: center;
+  align-items: center;
+  gap: 2dvh 1vw;
+  color: #60405a;
+}
+.artist {
+  grid-area: 2/1;
+  width: 100%;
+  position: relative;
+  transform-origin: 50% 95%;
+}
+.artist + .artist {
+  grid-column: 3;
+}
+.artist img {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+.artist i {
+  position: absolute;
+  left: 56%;
+  top: 30%;
+  width: 7%;
+  aspect-ratio: 1;
+  border-radius: 50% 40% 60% 30%;
+}
+.artist + .artist i {
+  left: 40%;
+  top: 30%;
+}
+.recipe {
+  grid-area: 1/2;
+  display: flex;
+  align-items: center;
+  gap: 1.2vw;
+  font: bold calc(var(--pot) * 0.48) system-ui;
+}
+.recipe i {
+  width: calc(var(--pot) * 0.68);
+  aspect-ratio: 1;
+  border: 3px solid #68435a;
+  box-shadow:
+    inset 2px 5px #ffffff60,
+    0 3px #61394b33;
+  border-radius: 46% 55% 50% 48%;
+}
+.recipe .empty {
+  border-style: dashed;
+}
+.recipe i:last-child {
+  width: calc(var(--pot) * 0.87);
+  border-radius: 60% 40% 53% 38%;
+}
+.paper {
+  grid-area: 2/2;
+  width: 100%;
+  padding: 2.2%;
+  background: #ffc579;
+  border: 3px solid #824a37;
+  border-radius: 5% 4% 6% 4%;
+  box-shadow:
+    inset 0 -5px #ea8a50,
+    0 6px #77303425;
+}
+.paper canvas {
+  position: static;
+  height: auto;
+  display: block;
+  width: 100%;
+  touch-action: none;
+  background: #fffdf5;
+  border-radius: 4%;
+  cursor: crosshair;
+  box-shadow: inset 0 2px 5px #5c372533;
+}
+.paints {
+  grid-area: 3/1/4/4;
+  display: flex;
+  gap: 1.6vw;
+}
+.paints button {
+  position: relative;
+  width: var(--pot);
+  height: calc(var(--pot) * 0.92);
+  background: linear-gradient(90deg, #0001, transparent 40%, #fff5 70%, #0001), var(--paint);
+  border: 3px solid #633e4e;
+  border-radius: 42% 44% 32% 36%;
+  box-shadow:
+    0 5px #64334b33,
+    inset 0 -6px #0002;
+  margin-top: 1dvh;
+}
+.paints button:before {
+  content: '';
+  position: absolute;
+  inset: -7% -6% 45%;
+  background: radial-gradient(ellipse at 30% 25%, #fff9 0 9%, transparent 11%), var(--paint);
+  border: 3px solid #613e52;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 4px #fff8eb,
+    inset 0 7px 5px #0005;
+}
+.paints button:after {
+  content: '';
+  position: absolute;
+  top: 40%;
+  left: 29%;
+  width: 18%;
+  height: 33%;
+  background: var(--paint);
+  border-radius: 0 0 55% 48%;
+  box-shadow: 1px 3px #492b4644;
+}
+.paints button[aria-pressed='true'] {
+  transform: translateY(-7%) rotate(-6deg);
+  outline: 4px solid #51beae;
+  outline-offset: 4px;
+}
+.mixer-art {
+  background: #fff0b7;
+  border: 3px solid #eb8860;
+  border-radius: 18%;
+  rotate: -4deg;
+}
+.board-art.mixer-art img {
+  max-width: 100%;
+  left: 0;
+  top: 0;
+  height: 100%;
+}
+@media (max-aspect-ratio: 1/1) {
+  [data-view='mixer'] #reset {
+    top: 1.5dvh;
+    bottom: auto;
+  }
+  #mixer {
+    --sheet: min(92vw, 58dvh);
+    --pot: min(16vw, 10dvh);
+    --pet: min(35vw, 18dvh);
+    grid-template-columns: repeat(2, calc(var(--sheet) / 2));
+    gap: 1.5dvh 0;
+  }
+  .artist {
+    grid-area: 1/1;
+    width: var(--pet);
+  }
+  .artist + .artist {
+    grid-column: 2;
+  }
+  .recipe {
+    grid-area: 2/1/3/3;
+    gap: 3vw;
+  }
+  .paper {
+    grid-area: 3/1/4/3;
+  }
+  .paints {
+    grid-area: 4/1/5/3;
+    gap: 3vw;
+  }
+}

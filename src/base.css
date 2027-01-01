@@ -200,7 +200,7 @@ aside.active:before {
   inset: 0;
   overflow: hidden;
 }
-i {
+#confetti i {
   position: absolute;
   top: -5%;
   width: 12px;

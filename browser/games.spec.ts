@@ -24,9 +24,9 @@ test.beforeEach(async ({ page, context }) => {
   await expect(page.locator('#chooseGrid')).toBeVisible()
 })
 
-test('all eleven games open offline, demonstrate, reset and return home', async ({ page }) => {
+test('all twelve games open offline, demonstrate, reset and return home', async ({ page }) => {
   const menu = page.locator('#chest button')
-  await expect(menu).toHaveCount(11)
+  await expect(menu).toHaveCount(12)
   for (const button of await menu.all()) {
     const game = (await button.getAttribute('id'))!.slice('choose'.length).toLowerCase()
     await test.step(game, async () => {
@@ -107,7 +107,7 @@ test('two fingers can hold a direction and jump together', async ({ page }) => {
 
 test('shelves show whole boards and leave room for the play buttons', async ({ page }) => {
   const boards = page.locator('#chest .board-art')
-  await expect(boards).toHaveCount(11)
+  await expect(boards).toHaveCount(12)
   for (const board of await boards.all()) {
     await expect(board).toBeInViewport({ ratio: 1 })
     await expect(board).toHaveCSS('clip-path', 'none')
@@ -196,6 +196,26 @@ test('stack fruit layers and top them with pear offline', async ({ page }) => {
   await expect(
     bakery.getByRole('img', { name: /Pineapple.*Peach.*Passion fruit.*Plum.*Pear topping/ }),
   ).toBeVisible()
+})
+
+test('mix green, paint and keep the picture through a demo', async ({ page }) => {
+  await page.locator('#chooseMixer').tap()
+  const paper = page.getByLabel('Finger painting')
+  const blank = await paper.screenshot()
+  await page.getByLabel('yellow paint').tap()
+  await page.getByLabel('blue paint').tap()
+  await expect(page.getByLabel('yellow and blue make green')).toBeVisible()
+  await paper.tap()
+  const painting = await paper.screenshot()
+  expect(painting.equals(blank)).toBe(false)
+  await page.getByLabel('Paint with puppy').tap()
+  const stamped = await paper.screenshot()
+  expect(stamped.equals(painting)).toBe(false)
+  await page.locator('#help').tap()
+  await page.keyboard.press('Escape')
+  expect(await paper.screenshot()).toEqual(stamped)
+  await page.locator('#reset').tap()
+  expect(await paper.screenshot()).toEqual(blank)
 })
 
 test('a complete outfit stays on screen without confetti', async ({ page }) => {

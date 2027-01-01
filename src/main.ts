@@ -1,3 +1,4 @@
+import { mount as mixer } from './games/mixer/index.ts'
 import { mount as dress } from './games/dress/index.ts'
 import { mount as piano } from './games/piano/index.ts'
 import { pop } from './shared/effects.ts'
@@ -16,6 +17,7 @@ import { mount as cake } from './games/cake/index.ts'
 const body = document.body
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const games = {
+  mixer: mixer(find('#mixer')),
   dress: dress(find('#dress')),
   piano: piano(find('#piano')),
   grid: grid(),
