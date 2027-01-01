@@ -1,4 +1,4 @@
-declare const version: string, files: string[]
+declare const version: string, files: string[], checks: Record<string, string>
 declare const self: ServiceWorkerGlobalScope
 // The build prepends version and files from the manifest and static assets.
 self.addEventListener('install', (event) => {
@@ -7,7 +7,11 @@ self.addEventListener('install', (event) => {
       const cache = await caches.open(version)
       await cache.addAll(
         files.map(
-          (file) => new Request(new URL(file, self.registration.scope), { cache: 'reload' }),
+          (file) =>
+            new Request(new URL(file, self.registration.scope), {
+              cache: 'reload',
+              integrity: checks[file],
+            }),
         ),
       )
       const response = await cache.match(new URL('manifest.json', self.registration.scope))
