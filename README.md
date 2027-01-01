@@ -2,7 +2,7 @@
 
 A small, wordless toy box for preschoolers. Pick a picture to play, tap the gray triangle for a demonstration, and use the house to return. Stars change difficulty.
 
-Play tic-tac-toe, race with dice, catch apples, brush teeth, match animal pairs, explore a maze, jump over obstacles or feed five animals. Two-player games share one screen.
+Play tic-tac-toe, race with dice, catch apples, brush teeth, match animal pairs, explore a maze, jump over obstacles or feed five animals. You can also bake a cake, dress up the pets or play piano. Two-player games share one screen.
 
 In Little Platformer, hold left or right to pick up speed and release to stop. Tap the up button or the course to jump. On a keyboard, use the left and right arrows to move and Up or Space to jump. Jump over ground obstacles and walk underneath the purple clouds.
 
