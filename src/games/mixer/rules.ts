@@ -28,3 +28,10 @@ const blends: Record<Paint, Record<Paint, Ink>> = {
 export function mix(a: Paint, b: Paint) {
   return blends[a][b]
 }
+
+export type Recipe = { first?: Paint; second?: Paint; color: Ink }
+export function selectPaint(current: Recipe, paint: Paint): Recipe {
+  return current.first && !current.second
+    ? { first: current.first, second: paint, color: mix(current.first, paint) }
+    : { first: paint, color: paint }
+}

@@ -1,5 +1,7 @@
 .flying-paint {
-  position: fixed;
+  position: absolute;
+  left: 50%;
+  top: 50%;
   width: clamp(20px, 5vmin, 42px);
   aspect-ratio: 1;
   translate: -50% -50%;
@@ -66,6 +68,7 @@ body:not([data-view='mixer']) #mixer {
   font: bold calc(var(--pot) * 0.48) system-ui;
 }
 .recipe i {
+  position: relative;
   width: calc(var(--pot) * 0.68);
   aspect-ratio: 1;
   border: 3px solid #68435a;
