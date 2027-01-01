@@ -112,6 +112,24 @@ test('Orchard can demonstrate and restart after the fifth catch', async ({ page 
   await expect(harvest).toHaveAccessibleName(/1 of 5/)
 })
 
+test('Race cancels a roll on reset and passes the next turn', async ({ page }) => {
+  await page.locator('#chooseRace').tap()
+  await page.clock.install()
+  await page.clock.pauseAt(new Date(Date.now() + 1000))
+  const die = page.locator('#die')
+  await die.press('Enter')
+  await page.clock.runFor(600)
+  await expect(die).toBeDisabled()
+  await page.locator('#reset').press('Enter')
+  await page.clock.runFor(4000)
+  await expect(page.getByRole('img', { name: 'Cat, 0 of 18' })).toBeVisible()
+  await expect(die).toHaveAccessibleName('Roll for cat')
+  await die.press('Enter')
+  await page.clock.runFor(4000)
+  await expect(die).toHaveAccessibleName('Roll for puppy')
+  await expect(die).toBeEnabled()
+})
+
 test('drag a meal, then finish with the keyboard', async ({ page }) => {
   await page.locator('#chooseFeed').tap()
   async function choice() {
