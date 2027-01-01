@@ -273,7 +273,10 @@ export function mount(): Game {
     draw()
     pop(350)
   }
-  state = fresh()
-  draw()
-  return { reset, stop, demo }
+  function prepare() {
+    if (state) return
+    state = fresh()
+    draw()
+  }
+  return { prepare, reset, stop, demo }
 }

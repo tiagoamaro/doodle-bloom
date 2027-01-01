@@ -70,6 +70,24 @@ for (const game of ['Dress', 'Piano']) {
   })
 }
 
+test('animal calls load when Memory opens and the deck survives a return home', async ({
+  page,
+}) => {
+  const calls = () =>
+    page.evaluate(
+      () =>
+        performance.getEntriesByType('resource').filter((entry) => entry.name.endsWith('.mp3'))
+          .length,
+    )
+  expect(await calls()).toBe(0)
+  await page.locator('#chooseMemory').tap()
+  await expect.poll(calls).toBeGreaterThan(0)
+  await page.locator('#deck button').first().tap()
+  await page.locator('#home').tap()
+  await page.locator('#chooseMemory').tap()
+  await expect(page.locator('#deck button').first()).toBeDisabled()
+})
+
 test('drag a meal, then finish with the keyboard', async ({ page }) => {
   await page.locator('#chooseFeed').tap()
   async function choice() {
