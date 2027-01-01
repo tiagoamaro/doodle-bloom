@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import ts from 'typescript'
 import { join, resolve, relative } from 'node:path'
@@ -25,7 +26,15 @@ async function build() {
   const worker = ts.transpileModule(readFileSync(join(root, 'src/sw.ts'), 'utf8'), {
     compilerOptions: { target: ts.ScriptTarget.ES2023 },
   }).outputText
+  const integrity = (file: string) =>
+    'sha256-' +
+    createHash('sha256')
+      .update(readFileSync(join(output, file)))
+      .digest('base64')
+  const html = integrity('index.html')
+  const checks = { './': html, 'index.html': html, 'manifest.json': integrity('manifest.json') }
   const header = [
+    'const checks = ' + JSON.stringify(checks),
     "const version = 'doodle-bloom-v" + release + "'",
     'const files = ' + JSON.stringify(['./', ...files], null, 2),
   ]
